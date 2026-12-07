@@ -1,0 +1,9 @@
+{
+  "versionCode": 106,
+  "versionName": "10.6-northern-glow",
+  "apk": "ASCEND.apk",
+  "bytes": 231880,
+  "sha256": "089434b16fe12c6e39e69fa3c9ee0535a79974feb0bed0150abfb7ccce802673",
+  "date": "2026-12-07",
+  "notes": "Northern Glow: organized settings, prayer timetable and reminders, and opt-in update checking. First permanently signed release."
+}
