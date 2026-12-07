@@ -1,9 +1,9 @@
 {
-  "versionCode": 110,
-  "versionName": "10.9.1-northern-glow",
+  "versionCode": 111,
+  "versionName": "10.10-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 221894,
-  "sha256": "34f82e070f8dd87175c3b5b6ea765b94623003df6ee61d0bcbfd2e76a2cc01ff",
+  "sha256": "5e7d2e791009c3d9002b954fa705a89bf88b8538a831e7df217f6808eceffc0d",
   "date": "2026-12-07",
-  "notes": "Northern Glow V10.9.1: remove five extra Home sections; daily journal moved to Studio Reflection. Existing effects and signing retained."
+  "notes": "Northern Glow V10.10: remove five extra Home sections; daily journal moved to Studio Reflection. Existing effects and signing retained."
 }
