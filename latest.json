@@ -1,9 +1,9 @@
 {
-  "versionCode": 107,
-  "versionName": "10.7-northern-glow",
+  "versionCode": 108,
+  "versionName": "10.8-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 221894,
-  "sha256": "91806da07a8eeecce03afa7b67ce4891e7c4f5c3ccefd5c21da03e75110fbfbd",
+  "sha256": "e59cfcb0a2621e75994483843393ff7d360ad06e2c2cf64358517213e45417da",
   "date": "2026-12-07",
-  "notes": "Northern Glow V10.7: smooth opening and back animations in Settings, subtle touch feedback, and reduced-motion support. Permanent release signing explicitly verified against the stored key. Existing V10.6 users: export and verify a backup before migrating once to V10.7, then restore your data."
+  "notes": "Northern Glow V10.8: slower, softer Settings opening (460 ms) and back (360 ms) animations. Existing permanent signing key and local data retained."
 }
