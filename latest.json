@@ -1,9 +1,9 @@
 {
-  "versionCode": 106,
-  "versionName": "10.6-northern-glow",
+  "versionCode": 107,
+  "versionName": "10.7-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 231880,
-  "sha256": "089434b16fe12c6e39e69fa3c9ee0535a79974feb0bed0150abfb7ccce802673",
+  "bytes": 221894,
+  "sha256": "91806da07a8eeecce03afa7b67ce4891e7c4f5c3ccefd5c21da03e75110fbfbd",
   "date": "2026-12-07",
-  "notes": "Northern Glow: organized settings, prayer timetable and reminders, and opt-in update checking. First permanently signed release."
+  "notes": "Northern Glow V10.7: smooth opening and back animations in Settings, subtle touch feedback, and reduced-motion support. Permanent release signing explicitly verified against the stored key. Existing V10.6 users: export and verify a backup before migrating once to V10.7, then restore your data."
 }
