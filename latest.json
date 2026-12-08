@@ -1,9 +1,9 @@
 {
-  "versionCode": 125,
-  "versionName": "12.5-northern-glow",
+  "versionCode": 126,
+  "versionName": "12.6-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 160454,
-  "sha256": "951ca77810c20e9865e6183d40d2d0fc0726c75298e800467c311964b0b1a093",
+  "sha256": "63879f9aa641b464f2899853b8fecb487d316889e7f0b822ac888ff48929891f",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.5 Animated White Ridge: restored original mountain art in White Ambient rank card, gentle mountain drift and soft lighting, readable level badge and progress ring. Animation respects reduced-motion, reduced-effects and ambient-off settings. V12.4 in-app updater and all existing data retained."
+  "notes": "Northern Glow V12.6 Rank Weather: tappable rank card, rank journey with existing XP thresholds, selectable clear, wind, rain and snow effects on mountain card in light and dark modes. Motion and ambient preferences respected. Existing XP, profiles, cloud sync and in-app updater retained."
 }
