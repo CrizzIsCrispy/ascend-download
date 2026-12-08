@@ -1726,4 +1726,14 @@ body.light.v11-white .card.hero.h13-unified::after{background:linear-gradient(10
 .h13-mountain-controls:not([hidden]){animation:h13in .25s ease-out both}
 body.motion-off7 .h13-mountain-controls{animation:none!important}
 @media(prefers-reduced-motion:reduce){.h13-mountain-controls{animation:none!important}}
+</style><style id="horizon13-cinematic">
+#launch84{isolation:isolate;overflow:hidden}
+#launch84::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 65% 85%,#ffbb7855,transparent 65%);opacity:0;animation:h13Sunrise 2.1s ease-out forwards}
+#launch84::after{content:"";position:absolute;pointer-events:none;z-index:5;top:12%;left:82%;width:150px;height:3px;border-radius:100%;background:linear-gradient(90deg,#fff, #c7caffaa 20%,transparent);box-shadow:0 0 10px #b9caff88;transform:rotate(-35deg);opacity:0;animation:h13Meteor 1.15s .12s ease-out forwards}
+@keyframes h13Meteor{0%{opacity:0;transform:translate(20vw,-10vh) rotate(-35deg)}15%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(-105vw,48vh) rotate(-35deg)}}
+@keyframes h13Sunrise{0%{opacity:0}100%{opacity:1}}
+#launch84 .launch-mark{animation:h13Logo 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes h13Logo{from{opacity:0;transform:translateY(14px) scale(.85);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){#launch84::before,#launch84::after,#launch84 .launch-mark{animation:none!important}}
+body.motion-off7 #launch84::before,body.motion-off7 #launch84::after,body.motion-off7 #launch84 .launch-mark{animation:none!important}
 </style></body></html>
