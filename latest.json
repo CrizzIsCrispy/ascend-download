@@ -1,9 +1,9 @@
 {
-  "versionCode": 118,
-  "versionName": "11.5-northern-glow",
+  "versionCode": 119,
+  "versionName": "11.6-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 139974,
-  "sha256": "f0d44f202290085dcf243a5642bcd05b4d0c305b12e127aedb15bc9fa6592a92",
+  "bytes": 144070,
+  "sha256": "b1a300357de0422bf07167b4c048960cc8f469c419717089abc9706d1e1340ae",
   "date": "2026-12-08",
-  "notes": "Northern Glow V11.5: Full-quality rendering optimization, cached calendar geometry and month event indexing, lower redundant timer DOM updates, and idle animation suspension. Liquid glass, ripple launch, Home customization, calendar synchronization and permanent signing retained."
+  "notes": "Northern Glow V11.6: Single opaque page transition, removal of forced layout flushes and duplicate Home-to-settings navigation, stable native window background, faster settings category search, and online-ready local profile IDs. Cloud sync is disabled pending secure backend configuration. All existing effects and local data retained."
 }
