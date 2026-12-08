@@ -1,0 +1,1 @@
+(()=>{const allowed=['#release','#features','#install','#help','#history','#home'];if(allowed.includes(location.hash))location.replace('ascend.html'+location.search+location.hash)})();
