@@ -1,9 +1,9 @@
 {
-  "versionCode": 114,
-  "versionName": "11.1-northern-glow",
+  "versionCode": 115,
+  "versionName": "11.2-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 131782,
-  "sha256": "7b8e2b789c30be5fbb9ed1d3afbb9a713993accbe1722cc88959c346097a1e98",
+  "sha256": "48f06df13c202d99a5a39b16c2467f6b73f5bf74560ef41ead15d532a9501862",
   "date": "2026-12-08",
-  "notes": "Northern Glow V11.1: Home calendar, date-specific named reminders and Android notifications, optional Malaysian public holidays with all-state and regional filters, cached holiday data. Existing local profiles and permanent signing retained."
+  "notes": "Northern Glow V11.2: Calendar moved to the bottom of Home; independent visibility toggle in Dashboard settings. Named reminders, Android notifications and Malaysian public holidays retained. Existing local profiles and permanent signing retained."
 }
