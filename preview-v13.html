@@ -1645,10 +1645,18 @@ function particles(m){
  const n=m==='rain'?30:m==='snow'?26:16;let out='<div class="ridge126-weather" data-weather="'+m+'" aria-hidden="true">';
  for(let i=0;i<n;i++){const d=m==='rain'?.8+i%7*.13:m==='snow'?5+i%9*.65:4+i%5*.7;const size=m==='rain'?14+i%16:m==='snow'?3+i%4:40+i%55;out+='<i style="--x:'+((i*37+13)%100)+'%;--y:'+((i*23+7)%100)+'%;--dur:'+d+'s;--delay:-'+((i*.71)%d).toFixed(2)+'s;--size:'+size+'px"></i>'}return out+'</div>';
 }
-function land(full=false){const c=prefs();return '<div class="h13-land" data-scene="'+c.scene+'" data-phase="'+phase()+'">'+particles(c.weather)+'<div class="h13-land-copy"><small>'+phaseLabel()+' · '+esc(scenes.find(x=>x[0]===c.scene)[1])+'</small><h2>'+esc(ranks[rank()])+' '+esc(division())+'</h2><b>'+total().toLocaleString()+' lifetime XP</b></div></div>'}
-window.h13Mountain=()=>{const c=prefs();show('Living mountain',land(true)+'<h3>Weather</h3><p class="muted">Choose a visual effect. Lighting follows your device clock.</p><div class="chips">'+['off','wind','rain','snow','cloud','aurora'].map(m=>btn(m==='off'?'Clear':m[0].toUpperCase()+m.slice(1),"h13Weather('"+m+"')",c.weather===m?'primary':'')).join('')+'</div><h3>Landscape collection</h3>'+scenes.map(([id,n,r])=>'<div class="h13-row"><span><b>'+n+'</b><br><small>'+(rank()>=r?'Available':'Unlock at '+esc(ranks[r]||'later rank'))+'</small></span>'+(rank()>=r?btn(c.scene===id?'Selected':'Choose',"h13Scene('"+id+"')",c.scene===id?'primary':''):'<small>Locked</small>')+'</div>').join('')+'<h3>Rank progression</h3>'+ranks.map((n,i)=>'<div class="h13-row"><span><b>'+(i<=rank()?'✦ ':'◇ ')+esc(n)+'</b></span><small>'+thresholds[i].toLocaleString()+' XP'+(i===rank()?' · Current':'')+'</small></div>').join('')+'<p class="muted">Your existing XP and rank thresholds are unchanged.</p>',true)};
-window.h13Weather=m=>{if(locked||!['off','wind','rain','snow','cloud','aurora'].includes(m))return;prefs().weather=m;if(['off','wind','rain','snow'].includes(m)){p().v11??={};p().v11.ridgeWeather126=m}save();render();h13Mountain()};
-window.h13Scene=id=>{if(locked||!scenes.some(x=>x[0]===id&&rank()>=x[2]))return;prefs().scene=id;save();render();h13Mountain()};
+let mountainExpanded=false;
+function mountainControls(){const c=prefs();return '<div id="h13MountainControls" class="h13-mountain-controls" '+(mountainExpanded?'':'hidden')+'><h3>Mountain weather</h3><div class="chips">'+['off','wind','rain','snow','cloud','aurora'].map(m=>btn(m==='off'?'Clear':m[0].toUpperCase()+m.slice(1),"h13Weather('"+m+"')",c.weather===m?'primary':'')).join('')+'</div><h3>Landscape collection</h3>'+scenes.map(([id,n,r])=>'<div class="h13-row"><span><b>'+n+'</b><br><small>'+(rank()>=r?'Available':'Unlock at '+esc(ranks[r]||'later rank'))+'</small></span>'+(rank()>=r?btn(c.scene===id?'Selected':'Choose',"h13Scene('"+id+"')",c.scene===id?'primary':''):'<small>Locked</small>')+'</div>').join('')+'<h3>Rank progression</h3>'+ranks.map((n,i)=>'<div class="h13-row"><span><b>'+(i<=rank()?'✦ ':'◇ ')+esc(n)+'</b></span><small>'+thresholds[i].toLocaleString()+' XP'+(i===rank()?' · Current':'')+'</small></div>').join('')+'</div>'}
+window.h13Mountain=()=>{
+ if(locked)return;
+ if(dlg().open)dlg().close();
+ if(tab!=='home'){mountainExpanded=true;go('home');return}
+ const panel=$('h13MountainControls');if(!panel)return;
+ mountainExpanded=!mountainExpanded;panel.hidden=!mountainExpanded;
+ const trigger=$('h13MountainTrigger');if(trigger)trigger.setAttribute('aria-expanded',String(mountainExpanded));
+};
+window.h13Weather=m=>{if(locked||!['off','wind','rain','snow','cloud','aurora'].includes(m))return;prefs().weather=m;if(['off','wind','rain','snow'].includes(m)){p().v11??={};p().v11.ridgeWeather126=m}mountainExpanded=true;save();render()};
+window.h13Scene=id=>{if(locked||!scenes.some(x=>x[0]===id&&rank()>=x[2]))return;prefs().scene=id;mountainExpanded=true;save();render()};
 const goStudy=()=>{studioTab='Study';go('studio')};window.h13StudyGo=goStudy;
 function widget(id){const q=p(),c=prefs();let inner='',wide=false;
  if(id==='today'){const habits=q.habits||[],tasks=tasks91().filter(t=>t.due===date()),n=habits.length+tasks.length,k=habits.filter(h=>done(h.id)).length+tasks.filter(t=>t.progress===100).length;inner='<small>DAILY PROGRESS</small><div class="h13-value">'+(n?Math.round(k/n*100):0)+'%</div>'+bar(n?k/n*100:0)+'<small>'+k+' / '+n+' planned items</small>'}
@@ -1658,15 +1666,16 @@ function widget(id){const q=p(),c=prefs();let inner='',wide=false;
 
  return '<section class="card h13-widget '+(wide?'h13-wide':'')+'" data-h13widget="'+id+'">'+inner+'</section>';
 }
-const oldHome=home;home=function(){const t=document.createElement('template');t.innerHTML=oldHome();const c=prefs(),box=document.createElement('section');box.id='h13Dashboard';box.innerHTML='<div class="h13-head"><div><small class="h13-kicker">V13 · Horizon</small><h2>Your dashboard</h2></div><button onclick="h13Customize()">Edit</button></div><div class="h13-widgets">'+c.order.filter(id=>!c.hidden.includes(id)).map(widget).join('')+'</div><div class="chips">'+btn('Horizon settings','h13Settings()')+btn('Achievements','h13Achievements()')+'</div>';const hero=t.content.querySelector('.card.hero');if(hero){
+const oldHome=home;home=function(){const t=document.createElement('template');t.innerHTML=oldHome();const c=prefs(),box=document.createElement('section');box.id='h13Dashboard';box.innerHTML='<div class="h13-head"><div><small class="h13-kicker">V13 · Horizon</small><h2>Your dashboard</h2></div><button onclick="h13Customize()">Edit</button></div><div class="h13-widgets">'+c.order.filter(id=>!c.hidden.includes(id)).map(widget).join('')+'</div><div class="chips">'+btn('Horizon settings','h13Settings()')+btn('Achievements','h13Achievements()')+'</div>';const heroes=[...t.content.querySelectorAll('.card.hero')];const hero=heroes.shift();heroes.forEach(x=>x.remove());t.content.querySelectorAll('[data-h13widget="mountain"],.h13-land').forEach(x=>x.remove());if(hero){
  hero.classList.add('h13-unified');
  hero.dataset.scene=c.scene;hero.dataset.phase=phase();
  hero.querySelectorAll('.ridge126-weather,.h13-cloud,.h13-aurora').forEach(x=>x.remove());
  hero.insertAdjacentHTML('afterbegin',particles(c.weather));
- hero.setAttribute('onclick','h13Mountain()');
- hero.setAttribute('onkeydown',"if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();h13Mountain()}");
- hero.setAttribute('aria-label','Explore living mountain and rank journey');
- const hint=hero.querySelector('.ridge126-hint');if(hint){hint.replaceChildren();const a=document.createElement('span'),b=document.createElement('span');a.textContent='Explore mountain & rank journey';b.textContent=phaseLabel()+' · '+(c.weather==='off'?'Clear':c.weather[0].toUpperCase()+c.weather.slice(1))+' ›';hint.append(a,b)}
+ hero.removeAttribute('onclick');hero.removeAttribute('onkeydown');hero.removeAttribute('role');hero.removeAttribute('tabindex');hero.removeAttribute('aria-label');
+ hero.querySelector('.ridge126-hint')?.remove();
+ hero.insertAdjacentHTML('beforeend','<button id="h13MountainTrigger" class="h13-mountain-trigger" aria-controls="h13MountainControls" aria-expanded="'+mountainExpanded+'" onclick="h13Mountain()"><span>Mountain & rank journey</span><span>'+phaseLabel()+' · '+(c.weather==='off'?'Clear':c.weather)+' ⌄</span></button>'+mountainControls());
+
+
  hero.after(box);
  }else t.content.prepend(box);return t.innerHTML};
 function move(id,delta){const a=prefs().order,i=a.indexOf(id),j=i+delta;if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render();h13Customize()}
@@ -1708,4 +1717,13 @@ body.light.v11-white .card.hero.h13-unified::after{background:linear-gradient(10
 .card.hero.h13-unified>.h13-cloud,.card.hero.h13-unified>.h13-aurora{position:absolute;z-index:0;pointer-events:none}
 .card.hero.h13-unified>.ridge126-weather{z-index:0;pointer-events:none}
 .card.hero.h13-unified>:not(.ridge126-weather):not(.h13-cloud):not(.h13-aurora){position:relative;z-index:1}
+</style><style id="horizon13-single-mountain">
+.h13-mountain-trigger{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:14px;padding:10px 0!important;color:inherit;background:transparent!important;text-align:left;border-top:1px solid #8885;border-radius:0!important}
+.h13-mountain-trigger span:last-child{font-size:11px;opacity:.85;text-transform:capitalize}
+.h13-mountain-controls{position:relative;z-index:3;padding:14px;margin-top:8px;border-radius:18px;background:var(--panel);color:var(--ink);text-shadow:none}
+.h13-mountain-controls[hidden]{display:none!important}
+.h13-mountain-controls small{color:inherit!important;opacity:.8}
+.h13-mountain-controls:not([hidden]){animation:h13in .25s ease-out both}
+body.motion-off7 .h13-mountain-controls{animation:none!important}
+@media(prefers-reduced-motion:reduce){.h13-mountain-controls{animation:none!important}}
 </style></body></html>
