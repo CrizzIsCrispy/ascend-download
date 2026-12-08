@@ -1,9 +1,9 @@
 {
-  "versionCode": 124,
-  "versionName": "12.4-northern-glow",
+  "versionCode": 125,
+  "versionName": "12.5-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 160454,
-  "sha256": "9dd738afa2b23ca5c9dca0bdf96ebe96df1fcf58dfb77837d3b8dd64624651e1",
+  "sha256": "951ca77810c20e9865e6183d40d2d0fc0726c75298e800467c311964b0b1a093",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.4 In-app updates: fixed release feed, direct signed APK download with progress, SHA-256 and length checks, package and version validation, matching installed signing certificate and Android installation confirmation. White Ambient and existing data compatibility retained."
+  "notes": "Northern Glow V12.5 Animated White Ridge: restored original mountain art in White Ambient rank card, gentle mountain drift and soft lighting, readable level badge and progress ring. Animation respects reduced-motion, reduced-effects and ambient-off settings. V12.4 in-app updater and all existing data retained."
 }
