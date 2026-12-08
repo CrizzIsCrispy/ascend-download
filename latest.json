@@ -1,9 +1,9 @@
 {
-  "versionCode": 128,
-  "versionName": "12.8-northern-glow",
+  "versionCode": 129,
+  "versionName": "12.9-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 164550,
-  "sha256": "88b1fabaa70f5319f9a364f808b68c5f5a6eb65d808025b1f5e8d8515eeb55b6",
+  "sha256": "075c3935ca07bf86e15af99f4f4205ed3b1b4d2793e11fa218bee97a68411930",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.8 Touch Polish: removes rectangular Android tap highlights across controls, retains smooth press feedback and keyboard focus, preserves mountain motion, local data and cloud sync."
+  "notes": "Northern Glow V12.9 Weather Restore: independent mountain weather, visible snow rain and wind in both themes, reduced motion static effects, preserved blue tap highlight fix and existing data."
 }
