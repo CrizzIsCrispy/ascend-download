@@ -1610,8 +1610,8 @@ body.motion-off7 .h13-land:before,body.motion-off7 .h13-cloud,body.motion-off7 .
 <script id="horizon13-script">
 (function(){
 'use strict';
-const names={today:'Today at a glance',study:'Study centre',agenda:'Upcoming agenda',focus:'Focus summary',mountain:'Living mountain'};
-const defaults=['today','study','agenda','focus','mountain'];
+const names={today:'Today at a glance',study:'Study centre',agenda:'Upcoming agenda',focus:'Focus summary'};
+const defaults=['today','study','agenda','focus'];
 const scenes=[['original','Original ridge',0],['alpine','Alpine mist',1],['aurora','Aurora valley',2],['summit','Violet summit',3]];
 const prefs=()=>{
  const q=p();if(!q.horizon13||typeof q.horizon13!=='object'||Array.isArray(q.horizon13))q.horizon13={};
@@ -1620,7 +1620,7 @@ const prefs=()=>{
  c.hidden=[...new Set((Array.isArray(c.hidden)?c.hidden:[]).filter(x=>defaults.includes(x)))];
  c.subjects=[...new Set((Array.isArray(c.subjects)?c.subjects:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.slice(0,60)))].slice(0,50);
  c.scene=scenes.some(x=>x[0]===c.scene&&rank()>=x[2])?c.scene:'original';
- c.weather=['off','wind','rain','snow','cloud','aurora'].includes(c.weather)?c.weather:'wind';
+ c.weather=['off','wind','rain','snow','cloud','aurora'].includes(c.weather)?c.weather:(['off','wind','rain','snow'].includes(q.v11?.ridgeWeather126)?q.v11.ridgeWeather126:'wind');
  c.volume=Number.isFinite(c.volume)?Math.max(0,Math.min(.12,c.volume)):.045;
  c.report=[7,30].includes(c.report)?c.report:7;
  return c;
@@ -1632,6 +1632,7 @@ const show=(title,body,full=false)=>{
  if(!d.open)d.showModal();
 };
 window.h13Close=()=>{if(dlg().open)dlg().close()};
+window.rank126Open=()=>window.h13Mountain();
 const oldLock=lockScreen;lockScreen=function(){window.h13Close();stopSound();return oldLock()};
 const logDays=n=>days(n).flatMap(d=>p().logs[d]||[]);
 const totalMin=a=>a.reduce((s,x)=>s+(Number(x.minutes)||0),0);
@@ -1645,7 +1646,7 @@ function particles(m){
  for(let i=0;i<n;i++){const d=m==='rain'?.8+i%7*.13:m==='snow'?5+i%9*.65:4+i%5*.7;const size=m==='rain'?14+i%16:m==='snow'?3+i%4:40+i%55;out+='<i style="--x:'+((i*37+13)%100)+'%;--y:'+((i*23+7)%100)+'%;--dur:'+d+'s;--delay:-'+((i*.71)%d).toFixed(2)+'s;--size:'+size+'px"></i>'}return out+'</div>';
 }
 function land(full=false){const c=prefs();return '<div class="h13-land" data-scene="'+c.scene+'" data-phase="'+phase()+'">'+particles(c.weather)+'<div class="h13-land-copy"><small>'+phaseLabel()+' · '+esc(scenes.find(x=>x[0]===c.scene)[1])+'</small><h2>'+esc(ranks[rank()])+' '+esc(division())+'</h2><b>'+total().toLocaleString()+' lifetime XP</b></div></div>'}
-window.h13Mountain=()=>{const c=prefs();show('Living mountain',land(true)+'<h3>Weather</h3><p class="muted">Choose a visual effect. Lighting follows your device clock.</p><div class="chips">'+['off','wind','rain','snow','cloud','aurora'].map(m=>btn(m==='off'?'Clear':m[0].toUpperCase()+m.slice(1),"h13Weather('"+m+"')",c.weather===m?'primary':'')).join('')+'</div><h3>Landscape collection</h3>'+scenes.map(([id,n,r])=>'<div class="h13-row"><span><b>'+n+'</b><br><small>'+(rank()>=r?'Available':'Unlock at '+esc(ranks[r]||'later rank'))+'</small></span>'+(rank()>=r?btn(c.scene===id?'Selected':'Choose',"h13Scene('"+id+"')",c.scene===id?'primary':''):'<small>Locked</small>')+'</div>').join('')+'<p class="muted">Your existing XP and rank thresholds are unchanged.</p>',true)};
+window.h13Mountain=()=>{const c=prefs();show('Living mountain',land(true)+'<h3>Weather</h3><p class="muted">Choose a visual effect. Lighting follows your device clock.</p><div class="chips">'+['off','wind','rain','snow','cloud','aurora'].map(m=>btn(m==='off'?'Clear':m[0].toUpperCase()+m.slice(1),"h13Weather('"+m+"')",c.weather===m?'primary':'')).join('')+'</div><h3>Landscape collection</h3>'+scenes.map(([id,n,r])=>'<div class="h13-row"><span><b>'+n+'</b><br><small>'+(rank()>=r?'Available':'Unlock at '+esc(ranks[r]||'later rank'))+'</small></span>'+(rank()>=r?btn(c.scene===id?'Selected':'Choose',"h13Scene('"+id+"')",c.scene===id?'primary':''):'<small>Locked</small>')+'</div>').join('')+'<h3>Rank progression</h3>'+ranks.map((n,i)=>'<div class="h13-row"><span><b>'+(i<=rank()?'✦ ':'◇ ')+esc(n)+'</b></span><small>'+thresholds[i].toLocaleString()+' XP'+(i===rank()?' · Current':'')+'</small></div>').join('')+'<p class="muted">Your existing XP and rank thresholds are unchanged.</p>',true)};
 window.h13Weather=m=>{if(locked||!['off','wind','rain','snow','cloud','aurora'].includes(m))return;prefs().weather=m;if(['off','wind','rain','snow'].includes(m)){p().v11??={};p().v11.ridgeWeather126=m}save();render();h13Mountain()};
 window.h13Scene=id=>{if(locked||!scenes.some(x=>x[0]===id&&rank()>=x[2]))return;prefs().scene=id;save();render();h13Mountain()};
 const goStudy=()=>{studioTab='Study';go('studio')};window.h13StudyGo=goStudy;
@@ -1654,10 +1655,20 @@ function widget(id){const q=p(),c=prefs();let inner='',wide=false;
  if(id==='study'){const a=q.studyTasks||[];inner='<small>STUDY CENTRE</small><div class="h13-value">'+a.filter(t=>t.progress<100).length+'</div><small>Topics to revise</small>'+btn('Open study','h13StudyGo()')}
  if(id==='agenda'){wide=true;const a=tasks91().filter(t=>t.progress<100&&t.due).map(t=>({n:t.name,d:t.due})).concat((q.events||[]).map(t=>({n:t.name,d:t.value})),(q.plan||[]).filter(t=>!t.completed?.includes(t.day)&&t.day>=date()).map(t=>({n:t.name,d:t.day}))).sort((a,b)=>String(a.d).localeCompare(String(b.d))).slice(0,3);inner='<h3>Upcoming agenda</h3>'+ (a.length?a.map(x=>'<div class="line"><span>'+esc(x.n)+'</span><small>'+esc(x.d)+'</small></div>').join(''):'<p class="muted">No upcoming tasks or exams.</p>')+btn('Open planner',"studioTab='Planner';go('studio')")}
  if(id==='focus'){inner='<small>FOCUS · LAST 7 DAYS</small><div class="h13-value">'+(totalMin(logDays(7))/60).toFixed(1)+'h</div><small>Recorded focus sessions</small>'+btn('Focus studio',"go('focus')")}
- if(id==='mountain'){wide=true;inner='<div class="h13-card-title"><h3>Living mountain 2.0</h3><span class="h13-chip">'+phaseLabel()+'</span></div>'+land()+btn('Explore mountain','h13Mountain()','primary')}
+
  return '<section class="card h13-widget '+(wide?'h13-wide':'')+'" data-h13widget="'+id+'">'+inner+'</section>';
 }
-const oldHome=home;home=function(){const t=document.createElement('template');t.innerHTML=oldHome();const c=prefs(),box=document.createElement('section');box.id='h13Dashboard';box.innerHTML='<div class="h13-head"><div><small class="h13-kicker">V13 · Horizon</small><h2>Your dashboard</h2></div><button onclick="h13Customize()">Edit</button></div><div class="h13-widgets">'+c.order.filter(id=>!c.hidden.includes(id)).map(widget).join('')+'</div><div class="chips">'+btn('Horizon settings','h13Settings()')+btn('Achievements','h13Achievements()')+'</div>';const hero=t.content.querySelector('.card.hero');if(hero)hero.after(box);else t.content.prepend(box);return t.innerHTML};
+const oldHome=home;home=function(){const t=document.createElement('template');t.innerHTML=oldHome();const c=prefs(),box=document.createElement('section');box.id='h13Dashboard';box.innerHTML='<div class="h13-head"><div><small class="h13-kicker">V13 · Horizon</small><h2>Your dashboard</h2></div><button onclick="h13Customize()">Edit</button></div><div class="h13-widgets">'+c.order.filter(id=>!c.hidden.includes(id)).map(widget).join('')+'</div><div class="chips">'+btn('Horizon settings','h13Settings()')+btn('Achievements','h13Achievements()')+'</div>';const hero=t.content.querySelector('.card.hero');if(hero){
+ hero.classList.add('h13-unified');
+ hero.dataset.scene=c.scene;hero.dataset.phase=phase();
+ hero.querySelectorAll('.ridge126-weather,.h13-cloud,.h13-aurora').forEach(x=>x.remove());
+ hero.insertAdjacentHTML('afterbegin',particles(c.weather));
+ hero.setAttribute('onclick','h13Mountain()');
+ hero.setAttribute('onkeydown',"if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();h13Mountain()}");
+ hero.setAttribute('aria-label','Explore living mountain and rank journey');
+ const hint=hero.querySelector('.ridge126-hint');if(hint){hint.replaceChildren();const a=document.createElement('span'),b=document.createElement('span');a.textContent='Explore mountain & rank journey';b.textContent=phaseLabel()+' · '+(c.weather==='off'?'Clear':c.weather[0].toUpperCase()+c.weather.slice(1))+' ›';hint.append(a,b)}
+ hero.after(box);
+ }else t.content.prepend(box);return t.innerHTML};
 function move(id,delta){const a=prefs().order,i=a.indexOf(id),j=i+delta;if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render();h13Customize()}
 window.h13Move=move;window.h13Toggle=id=>{if(!defaults.includes(id))return;const c=prefs();c.hidden=c.hidden.includes(id)?c.hidden.filter(x=>x!==id):c.hidden.concat(id);save();render();h13Customize()};
 window.h13Customize=()=>{const c=prefs();show('Customize dashboard','<p class="muted">Rearrange widgets using the arrows, or drag a row on a pointer device. Hidden widgets retain their data.</p><div class="h13-reorder">'+c.order.map((id,i)=>'<div class="h13-row" draggable="true" data-h13drag="'+id+'"><span><span class="h13-grip">⠿ </span>'+names[id]+'</span><button onclick="h13Toggle(\''+id+'\')" aria-label="Toggle '+names[id]+'">'+(c.hidden.includes(id)?'Show':'Hide')+'</button><button '+(i===0?'disabled':'')+' onclick="h13Move(\''+id+'\',-1)" aria-label="Move up">↑</button><button '+(i===c.order.length-1?'disabled':'')+' onclick="h13Move(\''+id+'\',1)" aria-label="Move down">↓</button></div>').join('')+'</div>'+btn('Reset layout','h13Reset()'));const rows=dlg().querySelectorAll('[data-h13drag]');rows.forEach(el=>{el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.dataset.h13drag));el.addEventListener('dragover',e=>e.preventDefault());el.addEventListener('drop',e=>{e.preventDefault();const a=prefs().order,from=e.dataTransfer.getData('text/plain'),to=el.dataset.h13drag;if(!a.includes(from)||from===to)return;const n=a.indexOf(to);a.splice(a.indexOf(from),1);a.splice(n,0,from);save();render();h13Customize()})})};
@@ -1683,4 +1694,18 @@ window.h13Diagnostics=()=>{let storage='Unknown';try{localStorage.setItem('horiz
 let owner=p();const oldRender=render;render=function(){if(!locked&&owner!==p()){stopSound();if(dlg().open)dlg().close();owner=p()}return oldRender.apply(this,arguments)};
 if(!locked)render();
 })();
-</script></body></html>
+</script><style id="horizon13-unified-mountain">
+.card.hero.h13-unified{--h13-phase:#303f6830;min-height:198px;isolation:isolate;overflow:hidden;cursor:pointer}
+.card.hero.h13-unified[data-phase="morning"]{--h13-phase:#f7ae7950}
+.card.hero.h13-unified[data-phase="day"]{--h13-phase:#61bde53d}
+.card.hero.h13-unified[data-phase="evening"]{--h13-phase:#e7997655}
+.card.hero.h13-unified[data-phase="night"]{--h13-phase:#263a8a45}
+.card.hero.h13-unified[data-scene="alpine"]{--h13-scene:#b6d5ff38}
+.card.hero.h13-unified[data-scene="aurora"]{--h13-scene:#4ec4a34a}
+.card.hero.h13-unified[data-scene="summit"]{--h13-scene:#b48bff4a}
+body:not(.light) .card.hero.h13-unified{background:linear-gradient(90deg,#24233cdd,#26243c33),linear-gradient(0deg,var(--h13-phase),var(--h13-scene,transparent)),var(--ascend-ridge) center/cover}
+body.light.v11-white .card.hero.h13-unified::after{background:linear-gradient(100deg,#fffffff2,#faf9ffe3 33%,#eeebfb94 68%,#e2e9fb35),linear-gradient(var(--h13-phase),var(--h13-scene,transparent))}
+.card.hero.h13-unified>.h13-cloud,.card.hero.h13-unified>.h13-aurora{position:absolute;z-index:0;pointer-events:none}
+.card.hero.h13-unified>.ridge126-weather{z-index:0;pointer-events:none}
+.card.hero.h13-unified>:not(.ridge126-weather):not(.h13-cloud):not(.h13-aurora){position:relative;z-index:1}
+</style></body></html>
