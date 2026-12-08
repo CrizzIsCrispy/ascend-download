@@ -1,9 +1,9 @@
 {
-  "versionCode": 120,
-  "versionName": "12.0-northern-glow",
+  "versionCode": 121,
+  "versionName": "12.1-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 148166,
-  "sha256": "6ae3a9cf154aaff3d149a0d6577572e363b4258284edbf41542f70cb6d328bf7",
+  "sha256": "74858550691d0c1cf96d7cfa4736cafe4727905f9e0148e24d9f28c3dc067df1",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.0 Cloud Beta: Native private account registration and login, optional encrypted unfinished-task title transfer, manual review and add-only import. Fixed HTTPS origin and memory-only session. Offline data, signing, and visual design preserved. No automatic full-profile synchronization."
+  "notes": "Northern Glow V12.1 Friends Beta: Username and password login, legacy account migration, separate Account/Friends/Backup sections, private friend codes and consent-based requests, block/remove controls and local friend labels. Existing offline data and encrypted manual task transfer preserved. No public directory or chat."
 }
