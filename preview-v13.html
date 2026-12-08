@@ -1800,13 +1800,14 @@ body.motion-off7 .horizon-brand13{transition:none!important}
 </style><script id="h13-scroll-brand-script">
 (function(){
  const header=document.querySelector('main>header.horizon-header13'),nav=document.getElementById('nav');if(!header||!nav)return;
- let touchY=null,revealed=false,wasHome=false;
+ let touchY=null,revealed=false,wasHome=false,lastScroll=window.scrollY||0,touching=false;
  const home=()=>!!nav.querySelector('[data-tab="home"].active');
- const sync=()=>{const h=home();if(h!==wasHome){revealed=false;wasHome=h}document.body.classList.toggle('h13-home-brand',h);header.classList.toggle('h13-brand-visible',h&&(revealed||Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0)>36));};
- document.addEventListener('scroll',e=>{if(!home())return;const target=e.target;const offset=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0,target?.scrollTop||0);revealed=offset>36;sync()},{capture:true,passive:true});
- document.addEventListener('touchstart',e=>{touchY=e.touches[0]?.clientY??null},{passive:true});
- document.addEventListener('touchend',e=>{if(touchY===null||!home())return;const delta=touchY-(e.changedTouches[0]?.clientY??touchY);touchY=null;if(delta>25)revealed=true;else if(delta<-25&&window.scrollY<36)revealed=false;sync()},{passive:true});
- new MutationObserver(sync).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
- sync();
+ const sync=()=>{const h=home();if(h!==wasHome){revealed=false;wasHome=h;lastScroll=window.scrollY||0}document.body.classList.toggle('h13-home-brand',h);header.classList.toggle('h13-brand-visible',h&&revealed)};
+ document.addEventListener('scroll',e=>{const target=e.target;const offset=target===document?window.scrollY||0:target?.scrollTop||0;if(home()&&!touching){const delta=offset-lastScroll;if(delta<-8)revealed=true;else if(delta>8)revealed=false;sync()}lastScroll=offset},{capture:true,passive:true});
+ document.addEventListener('touchstart',e=>{touchY=e.touches[0]?.clientY??null;touching=true},{passive:true});
+ document.addEventListener('touchmove',e=>{if(touchY===null||!home())return;const delta=(e.touches[0]?.clientY??touchY)-touchY;if(delta>30){revealed=true;sync();touchY=e.touches[0].clientY}else if(delta<-30){revealed=false;sync();touchY=e.touches[0].clientY}},{passive:true});
+ document.addEventListener('touchend',()=>{touchY=null;touching=false;lastScroll=window.scrollY||0},{passive:true});
+ document.addEventListener('touchcancel',()=>{touchY=null;touching=false},{passive:true});
+ new MutationObserver(sync).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});sync();
 })();
 </script></body></html>
