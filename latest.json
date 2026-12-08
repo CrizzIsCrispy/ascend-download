@@ -1,9 +1,9 @@
 {
-  "versionCode": 121,
-  "versionName": "12.1-northern-glow",
+  "versionCode": 122,
+  "versionName": "12.2-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 148166,
-  "sha256": "74858550691d0c1cf96d7cfa4736cafe4727905f9e0148e24d9f28c3dc067df1",
+  "bytes": 152262,
+  "sha256": "8e7d214c819dc85d9e1b972bc68fe698982f472dcf08f07b3f1ce96a943c61b4",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.1 Friends Beta: Username and password login, legacy account migration, separate Account/Friends/Backup sections, private friend codes and consent-based requests, block/remove controls and local friend labels. Existing offline data and encrypted manual task transfer preserved. No public directory or chat."
+  "notes": "Northern Glow V12.2 Sync Beta: opt-in encrypted profile synchronization, foreground periodic checks, revision conflict protection, explicit restore with local undo, and separate legacy task backup. No device permissions, account secrets, external calendar data or active timers transferred. 1.9 MB profile cap."
 }
