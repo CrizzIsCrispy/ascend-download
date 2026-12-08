@@ -1652,8 +1652,21 @@ window.h13Mountain=()=>{
  if(dlg().open)dlg().close();
  if(tab!=='home'){mountainExpanded=true;go('home');return}
  const panel=$('h13MountainControls');if(!panel)return;
- mountainExpanded=!mountainExpanded;panel.hidden=!mountainExpanded;
- const trigger=$('h13MountainTrigger');if(trigger)trigger.setAttribute('aria-expanded',String(mountainExpanded));
+ mountainExpanded=!mountainExpanded;
+ const open=mountainExpanded,trigger=$('h13MountainTrigger');
+ if(trigger)trigger.setAttribute('aria-expanded',String(open));
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('motion-off7');
+ const previous=panel._h13Anim;
+ const before=panel.hidden?0:panel.getBoundingClientRect().height;
+ const opacity=panel.hidden?0:Number(getComputedStyle(panel).opacity);
+ if(previous){previous.onfinish=null;previous.cancel();panel._h13Anim=null}
+ panel.hidden=false;panel.inert=!open;
+ if(reduce||typeof panel.animate!=='function'){panel.hidden=!open;return}
+ const target=open?panel.getBoundingClientRect().height:0;
+ const anim=panel.animate([{height:before+'px',opacity,transform:'translateY('+ (before===0?-9:0)+'px) scale('+(before===0?.98:1)+')',marginTop:before===0?'0px':'8px',paddingTop:before===0?'0px':'14px',paddingBottom:before===0?'0px':'14px'},{height:target+'px',opacity:open?1:0,transform:open?'translateY(0) scale(1)':'translateY(-8px) scale(.98)',marginTop:open?'8px':'0px',paddingTop:open?'14px':'0px',paddingBottom:open?'14px':'0px'}],{duration:open?520:360,easing:open?'cubic-bezier(.18,.85,.25,1)':'cubic-bezier(.4,0,.2,1)',fill:'both'});
+ panel._h13Anim=anim;
+ anim.onfinish=()=>{if(panel._h13Anim!==anim)return;panel.hidden=!open;panel._h13Anim=null;anim.cancel();if(open)panel.inert=false};
+
 };
 window.h13Weather=m=>{if(locked||!['off','wind','rain','snow','cloud','aurora'].includes(m))return;prefs().weather=m;if(['off','wind','rain','snow'].includes(m)){p().v11??={};p().v11.ridgeWeather126=m}mountainExpanded=true;save();render()};
 window.h13Scene=id=>{if(locked||!scenes.some(x=>x[0]===id&&rank()>=x[2]))return;prefs().scene=id;mountainExpanded=true;save();render()};
@@ -1723,7 +1736,7 @@ body.light.v11-white .card.hero.h13-unified::after{background:linear-gradient(10
 .h13-mountain-controls{position:relative;z-index:3;padding:14px;margin-top:8px;border-radius:18px;background:var(--panel);color:var(--ink);text-shadow:none}
 .h13-mountain-controls[hidden]{display:none!important}
 .h13-mountain-controls small{color:inherit!important;opacity:.8}
-.h13-mountain-controls:not([hidden]){animation:h13in .25s ease-out both}
+.h13-mountain-controls{overflow:hidden;transform-origin:top center;box-sizing:border-box;animation:none!important}
 body.motion-off7 .h13-mountain-controls{animation:none!important}
 @media(prefers-reduced-motion:reduce){.h13-mountain-controls{animation:none!important}}
 </style><style id="horizon13-cinematic">
@@ -1736,4 +1749,10 @@ body.motion-off7 .h13-mountain-controls{animation:none!important}
 @keyframes h13Logo{from{opacity:0;transform:translateY(14px) scale(.85);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){#launch84::before,#launch84::after,#launch84 .launch-mark{animation:none!important}}
 body.motion-off7 #launch84::before,body.motion-off7 #launch84::after,body.motion-off7 #launch84 .launch-mark{animation:none!important}
+</style><style id="h13-mountain-motion-v2">
+.h13-mountain-trigger span:last-child{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.h13-mountain-trigger[aria-expanded="true"] span:last-child{transform:translateY(-2px);opacity:1}
+.h13-mountain-trigger:active{transform:scale(.985)}
+.h13-mountain-controls{will-change:auto}
+@media(prefers-reduced-motion:reduce){.h13-mountain-trigger span:last-child{transition:none}}
 </style></body></html>
