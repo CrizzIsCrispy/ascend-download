@@ -1,9 +1,9 @@
 {
-  "versionCode": 112,
-  "versionName": "10.11-northern-glow",
+  "versionCode": 113,
+  "versionName": "11.0-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 221894,
-  "sha256": "27862362ff9dc46ca361d94842de216e931f387e7163b671d207cbc03d8a17a3",
-  "date": "2026-12-07",
-  "notes": "Northern Glow V10.11: animated first-install username setup and one-time update welcome with changelog. Existing profiles, effects and signing retained."
+  "bytes": 127686,
+  "sha256": "88bc3dcab423f809152af1e7dc5bc13eba97f1dbaa96981f85884ad65d9a51c8",
+  "date": "2026-12-08",
+  "notes": "Northern Glow V11.0: new meteor-star intro; refined Home, animations and appearance controls; 3D tick-mark Focus timer; task countdown and stopwatch with separately saved work and rest time; one-time welcome and update changelog. Existing local profiles and permanent signing retained."
 }
