@@ -1,9 +1,9 @@
 {
-  "versionCode": 116,
-  "versionName": "11.3-northern-glow",
+  "versionCode": 117,
+  "versionName": "11.4-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 135878,
-  "sha256": "37400175422d82c8501567b078318f0bc2f138e11f5815c1033b6321d70eba3d",
+  "bytes": 139974,
+  "sha256": "9ee4a2e867383c5252e05a16c0af7f53d995356464a02dbaeccc9dec647c08ae",
   "date": "2026-12-08",
-  "notes": "Northern Glow V11.3: Optional Android device calendar access and source filters, native event editor and event viewer, date-specific reminder dialog. Home visibility and Malaysian holiday controls retained. Existing profiles and permanent signing retained."
+  "notes": "Northern Glow V11.4: Draggable liquid-glass date lens, A-logo water ripple launch reveal, and per-profile Home customization with reversible visibility controls. Existing device calendar integration, reminders, Malaysian holidays and permanent signing retained."
 }
