@@ -1,9 +1,9 @@
 {
-  "versionCode": 127,
-  "versionName": "12.7-northern-glow",
+  "versionCode": 128,
+  "versionName": "12.8-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 164550,
-  "sha256": "2ca5f109494535f946590f6cb6cdcadc925f5da5996eb5ee3be789a82d70ca0b",
+  "sha256": "88b1fabaa70f5319f9a364f808b68c5f5a6eb65d808025b1f5e8d8515eeb55b6",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.7 Mountain Motion: animated rank panel open and close, mountain weather preview inside rank journey, welcome step transitions and smooth reveal into Home after first setup or update. Reduced motion respected; updated welcome notes. Existing local data and sync unchanged."
+  "notes": "Northern Glow V12.8 Touch Polish: removes rectangular Android tap highlights across controls, retains smooth press feedback and keyboard focus, preserves mountain motion, local data and cloud sync."
 }
