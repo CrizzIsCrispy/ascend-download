@@ -1,9 +1,9 @@
 {
-  "versionCode": 119,
-  "versionName": "11.6-northern-glow",
+  "versionCode": 120,
+  "versionName": "12.0-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 144070,
-  "sha256": "b1a300357de0422bf07167b4c048960cc8f469c419717089abc9706d1e1340ae",
+  "bytes": 148166,
+  "sha256": "6ae3a9cf154aaff3d149a0d6577572e363b4258284edbf41542f70cb6d328bf7",
   "date": "2026-12-08",
-  "notes": "Northern Glow V11.6: Single opaque page transition, removal of forced layout flushes and duplicate Home-to-settings navigation, stable native window background, faster settings category search, and online-ready local profile IDs. Cloud sync is disabled pending secure backend configuration. All existing effects and local data retained."
+  "notes": "Northern Glow V12.0 Cloud Beta: Native private account registration and login, optional encrypted unfinished-task title transfer, manual review and add-only import. Fixed HTTPS origin and memory-only session. Offline data, signing, and visual design preserved. No automatic full-profile synchronization."
 }
