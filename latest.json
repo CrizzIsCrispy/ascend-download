@@ -1,9 +1,9 @@
 {
-  "versionCode": 113,
-  "versionName": "11.0-northern-glow",
+  "versionCode": 114,
+  "versionName": "11.1-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 127686,
-  "sha256": "88bc3dcab423f809152af1e7dc5bc13eba97f1dbaa96981f85884ad65d9a51c8",
+  "bytes": 131782,
+  "sha256": "7b8e2b789c30be5fbb9ed1d3afbb9a713993accbe1722cc88959c346097a1e98",
   "date": "2026-12-08",
-  "notes": "Northern Glow V11.0: new meteor-star intro; refined Home, animations and appearance controls; 3D tick-mark Focus timer; task countdown and stopwatch with separately saved work and rest time; one-time welcome and update changelog. Existing local profiles and permanent signing retained."
+  "notes": "Northern Glow V11.1: Home calendar, date-specific named reminders and Android notifications, optional Malaysian public holidays with all-state and regional filters, cached holiday data. Existing local profiles and permanent signing retained."
 }
