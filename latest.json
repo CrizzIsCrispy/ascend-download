@@ -1,9 +1,9 @@
 {
-  "versionCode": 123,
-  "versionName": "12.3-northern-glow",
+  "versionCode": 124,
+  "versionName": "12.4-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 156358,
-  "sha256": "1db24cd7951e7cf6e3755129b90a457fb0f1d4b503728d8cf035bf5e4ea712cc",
+  "bytes": 160454,
+  "sha256": "9dd738afa2b23ca5c9dca0bdf96ebe96df1fcf58dfb77837d3b8dd64624651e1",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.3 White Ambient: optional white appearance with animated time-of-day pastel background, light glass panels and readable dark typography. Original themes, offline storage, cloud account and existing profile sync unchanged. Reduced-motion and ambient-off settings respected."
+  "notes": "Northern Glow V12.4 In-app updates: fixed release feed, direct signed APK download with progress, SHA-256 and length checks, package and version validation, matching installed signing certificate and Android installation confirmation. White Ambient and existing data compatibility retained."
 }
