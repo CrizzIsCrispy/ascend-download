@@ -1,9 +1,9 @@
 {
-  "versionCode": 126,
-  "versionName": "12.6-northern-glow",
+  "versionCode": 127,
+  "versionName": "12.7-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 160454,
-  "sha256": "63879f9aa641b464f2899853b8fecb487d316889e7f0b822ac888ff48929891f",
+  "bytes": 164550,
+  "sha256": "2ca5f109494535f946590f6cb6cdcadc925f5da5996eb5ee3be789a82d70ca0b",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.6 Rank Weather: tappable rank card, rank journey with existing XP thresholds, selectable clear, wind, rain and snow effects on mountain card in light and dark modes. Motion and ambient preferences respected. Existing XP, profiles, cloud sync and in-app updater retained."
+  "notes": "Northern Glow V12.7 Mountain Motion: animated rank panel open and close, mountain weather preview inside rank journey, welcome step transitions and smooth reveal into Home after first setup or update. Reduced motion respected; updated welcome notes. Existing local data and sync unchanged."
 }
