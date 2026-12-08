@@ -1794,7 +1794,7 @@ main>header.horizon-header13{position:sticky!important;top:0;z-index:30;min-heig
 .horizon-header13>.header-actions8{pointer-events:auto}
 .horizon-header13>.horizon-brand13{opacity:0!important;visibility:hidden!important;transform:translateY(-10px);transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1),visibility .42s}
 body.h13-home-brand .horizon-header13.h13-brand-visible>.horizon-brand13{opacity:1!important;visibility:visible!important;transform:none}
-body.h13-home-brand .horizon-header13.h13-brand-visible{background:var(--panel,#1c2030);border-radius:0 0 18px 18px}
+body.h13-home-brand .horizon-header13.h13-brand-visible{background:transparent!important;border-radius:0;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 @media(prefers-reduced-motion:reduce){.horizon-brand13{transition:none!important}}
 body.motion-off7 .horizon-brand13{transition:none!important}
 </style><script id="h13-scroll-brand-script">
@@ -1810,4 +1810,4 @@ body.motion-off7 .horizon-brand13{transition:none!important}
  document.addEventListener('touchcancel',()=>{touchY=null;touching=false},{passive:true});
  new MutationObserver(sync).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});sync();
 })();
-</script></body></html>
+</script><style>main>header.horizon-header13{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style></body></html>
