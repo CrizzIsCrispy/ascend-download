@@ -1,9 +1,9 @@
 {
-  "versionCode": 122,
-  "versionName": "12.2-northern-glow",
+  "versionCode": 123,
+  "versionName": "12.3-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 152262,
-  "sha256": "8e7d214c819dc85d9e1b972bc68fe698982f472dcf08f07b3f1ce96a943c61b4",
+  "bytes": 156358,
+  "sha256": "1db24cd7951e7cf6e3755129b90a457fb0f1d4b503728d8cf035bf5e4ea712cc",
   "date": "2026-12-08",
-  "notes": "Northern Glow V12.2 Sync Beta: opt-in encrypted profile synchronization, foreground periodic checks, revision conflict protection, explicit restore with local undo, and separate legacy task backup. No device permissions, account secrets, external calendar data or active timers transferred. 1.9 MB profile cap."
+  "notes": "Northern Glow V12.3 White Ambient: optional white appearance with animated time-of-day pastel background, light glass panels and readable dark typography. Original themes, offline storage, cloud account and existing profile sync unchanged. Reduced-motion and ambient-off settings respected."
 }
