@@ -1794,19 +1794,22 @@ body.light.v11-white .cal111 .cal-liquid-lens{background:#bdcbe1b8;border-color:
 .ascend-press-position{position:relative}
 .ascend-press-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:8;opacity:0;transition:opacity 380ms ease-out;box-shadow:inset 0 0 9px #c2bcff24}
 .ascend-press-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.7px;background:conic-gradient(from var(--ascend-press-angle),#5abde8,#718cf4,#a994ed,#e9a1cf,#84c7e5,#5abde8);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:ascendPressOrbit 1.9s linear infinite}
-/* A soft light spill surrounding the control, independent of its fill colour. */
-button.ascend-press-active{overflow:visible!important}
-.ascend-press-glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.52;box-shadow:-8px -5px 22px 5px #45baff9e,8px 3px 25px 5px #ac75ff8a,-3px 10px 24px 3px #e78fc76e,inset 0 0 9px 2px #b9c4ff38;transition:opacity 340ms ease-out;animation:ascendAmbientDrift 2.6s ease-in-out infinite alternate}
-.ascend-press-glow.is-lit{opacity:.92;transition:opacity 130ms ease-out}
-.ascend-press-glow.is-held::before{opacity:1}
-.ascend-press-glow.is-held{box-shadow:inset 0 0 12px #b9c4ff42}
-@keyframes ascendAmbientDrift{from{transform:translate3d(-1px,-1px,0) scale(1.01)}to{transform:translate3d(1px,1px,0) scale(1.035)}}
-body.light .ascend-press-glow::before{box-shadow:-7px -4px 20px 4px #267bd28c,7px 4px 23px 4px #9351d17d,-2px 8px 21px 3px #d465a870,inset 0 0 9px 2px #7896e63a}
-body.light .ascend-press-glow.is-lit{opacity:.9}
+/* Ambient v3: a separate viewport-aligned light layer bypasses card and button clipping. */
+.ascend-press-glow.is-lit{opacity:1;transition:opacity 110ms ease-out}
+.ascend-press-glow.is-held{box-shadow:inset 0 0 13px #c2bcff45}
+.ascend-ambient-portal{position:fixed;pointer-events:none;z-index:2147482500;isolation:isolate;opacity:0;transition:opacity 420ms ease-out;overflow:visible;background:transparent}
+.ascend-ambient-portal::before,.ascend-ambient-portal::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.ascend-ambient-portal::before{box-shadow:-12px -8px 28px 9px #32aaffb8,12px 7px 30px 8px #a778ffad,-3px 12px 27px 7px #ef83cf94;animation:ascendAmbientDrift 2s ease-in-out infinite alternate;opacity:.88}
+.ascend-ambient-portal::after{box-shadow:0 0 13px 3px #77c3ff8c,0 0 50px 16px #867bff55}
+.ascend-ambient-portal.is-lit{opacity:.66;transition:opacity 130ms ease-out}
+.ascend-ambient-portal.is-held{opacity:1;transition:opacity 280ms ease-out}
+body.light .ascend-ambient-portal::before{box-shadow:-12px -8px 27px 9px #2785f0ae,12px 7px 29px 8px #9052f4aa,-3px 12px 27px 7px #db64b590}
+body.light .ascend-ambient-portal::after{box-shadow:0 0 12px 3px #639bf18c,0 0 45px 14px #8b6feb55}
+@keyframes ascendAmbientDrift{from{transform:translate3d(-2px,-1px,0) scale(1.005);filter:hue-rotate(-8deg)}to{transform:translate3d(2px,1px,0) scale(1.045);filter:hue-rotate(12deg)}}
 @keyframes ascendPressOrbit{to{--ascend-press-angle:360deg}}
 @supports not (mask-composite:exclude){.ascend-press-glow::after{background:none;border:2px solid #928fea}}
-@media(prefers-reduced-motion:reduce){.ascend-press-glow,.ascend-press-glow::before,.ascend-press-glow::after{animation:none!important;transition:none!important}}
-body.motion-off7 .ascend-press-glow,body.motion-off7 .ascend-press-glow::before,body.motion-off7 .ascend-press-glow::after,body.v11-low .ascend-press-glow,body.v11-low .ascend-press-glow::before,body.v11-low .ascend-press-glow::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.ascend-press-glow,.ascend-press-glow::after,.ascend-ambient-portal,.ascend-ambient-portal::before{animation:none!important;transition:none!important}}
+body.motion-off7 .ascend-press-glow,body.motion-off7 .ascend-press-glow::after,body.motion-off7 .ascend-ambient-portal,body.motion-off7 .ascend-ambient-portal::before,body.v11-low .ascend-press-glow,body.v11-low .ascend-press-glow::after,body.v11-low .ascend-ambient-portal,body.v11-low .ascend-ambient-portal::before{animation:none!important;transition:none!important}
 
 
 /* Primary action palette: independent of the existing theme accent. */
@@ -1825,7 +1828,7 @@ body[data-ascend-button-tone]:not([data-ascend-button-tone="original"]) button.p
 'use strict';
 const active=new Map(),byButton=new WeakMap();
 const target='button.primary,button.search8-trigger,button#avatar';
-function remove(state){if(!state)return;clearTimeout(state.delay);clearTimeout(state.cleanup);clearTimeout(state.hold);state.ring.remove();state.button.classList.remove('ascend-press-active');if(state.positioned)state.button.classList.remove('ascend-press-position');if(byButton.get(state.button)===state)byButton.delete(state.button)}
+function remove(state){if(!state)return;clearTimeout(state.delay);clearTimeout(state.cleanup);clearTimeout(state.hold);cancelAnimationFrame(state.frame);state.ring.remove();state.aura.remove();if(state.positioned)state.button.classList.remove('ascend-press-position');if(byButton.get(state.button)===state)byButton.delete(state.button)}
 function start(e){
  if(e.isPrimary===false||e.button!==0||!(e.target instanceof Element)||locked)return;
  const button=e.target.closest(target);
@@ -1834,16 +1837,20 @@ function start(e){
  const prior=byButton.get(button);if(prior)remove(prior);
  const ring=document.createElement('span');ring.className='ascend-press-glow';ring.setAttribute('aria-hidden','true');
  const positioned=getComputedStyle(button).position==='static';if(positioned)button.classList.add('ascend-press-position');
- button.classList.add('ascend-press-active');button.append(ring);
- const state={button,ring,positioned,start:performance.now(),x:e.clientX,y:e.clientY,delay:0,cleanup:0,hold:0};
+ button.append(ring);
+ const aura=document.createElement('span');aura.className='ascend-ambient-portal';aura.setAttribute('aria-hidden','true');
+ const layer=button.closest('dialog[open]')||document.body;layer.append(aura);
+ const state={button,ring,aura,positioned,start:performance.now(),x:e.clientX,y:e.clientY,delay:0,cleanup:0,hold:0,frame:0};
+ function align(){const r=button.getBoundingClientRect();aura.style.left=r.left+'px';aura.style.top=r.top+'px';aura.style.width=r.width+'px';aura.style.height=r.height+'px';aura.style.borderRadius=getComputedStyle(button).borderRadius}
+ align();
  byButton.set(button,state);active.set(e.pointerId,state);
- requestAnimationFrame(()=>{if(byButton.get(button)===state)ring.classList.add('is-lit')});
- state.hold=setTimeout(()=>{if(active.get(e.pointerId)===state&&button.isConnected)ring.classList.add('is-held')},220);
+ state.frame=requestAnimationFrame(function follow(){if(byButton.get(button)!==state)return;if(!button.isConnected){end(e.pointerId,true);return}align();ring.classList.add('is-lit');aura.classList.add('is-lit');if(active.get(e.pointerId)===state)state.frame=requestAnimationFrame(follow)});
+ state.hold=setTimeout(()=>{if(active.get(e.pointerId)===state&&button.isConnected){ring.classList.add('is-held');aura.classList.add('is-held')}},200);
 }
 function end(id,immediate=false){
- const state=active.get(id);if(!state)return;active.delete(id);clearTimeout(state.hold);
- if(immediate||!state.button.isConnected){remove(state);return}
- state.delay=setTimeout(()=>{if(byButton.get(state.button)!==state)return;state.ring.classList.remove('is-lit','is-held');state.cleanup=setTimeout(()=>remove(state),410)},Math.max(0,145-(performance.now()-state.start)));
+ const state=active.get(id);if(!state)return;active.delete(id);clearTimeout(state.hold);cancelAnimationFrame(state.frame);
+ if(immediate){remove(state);return}state.ring.classList.add('is-lit');state.aura.classList.add('is-lit');
+ state.delay=setTimeout(()=>{if(byButton.get(state.button)!==state)return;state.ring.classList.remove('is-lit','is-held');state.aura.classList.remove('is-lit','is-held');state.cleanup=setTimeout(()=>remove(state),450)},Math.max(0,180-(performance.now()-state.start)));
 }
 document.addEventListener('pointerdown',start,{capture:true,passive:true});
 document.addEventListener('pointermove',e=>{const s=active.get(e.pointerId);if(s&&Math.hypot(e.clientX-s.x,e.clientY-s.y)>16)end(e.pointerId,true)},{capture:true,passive:true});
