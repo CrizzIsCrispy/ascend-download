@@ -1406,26 +1406,26 @@ window.cloud120Action=async (op,friendCode='')=>{
 .cloud121hero{padding:10px 0 4px}.cloud121hero h2{font-size:26px;margin:6px 0}.cloud121tabs{display:flex;gap:6px;margin:14px 0}.cloud121tabs button{flex:1;padding:10px 7px}.cloud121pw{display:flex;align-items:center;gap:8px}.cloud121pw input{flex:1;min-width:0}.cloud121pw button{flex:0 0 auto}.cloud121main{width:100%;margin:12px 0}.cloud121friend{padding:12px 0;border-bottom:1px solid var(--edge)}.cloud121friend small{display:block;margin-top:5px}.cloud120buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cloud120buttons button{flex:1}.cloud120code,.cloud120review{padding:12px;background:var(--glass);border:1px solid var(--edge);border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}
 </style><style>
 /* V12.3 White Ambient — additive theme; original dark, Arctic and other skins retained. */
-html:has(body.light.v11-white){background:#ffffff}
+html:has(body.light.v11-white){background:#d6dce6}
 body.light.v11-white{
  color-scheme:light;
- --panel:#ffffff;--ink:#20253a;--glass:rgba(255,255,255,.78);
- --edge:rgba(255,255,255,.96);
- --ambientA:#ad9beb;--ambientB:#86c7f2;--ambientC:#f0b8d6;
- background:#ffffff!important;color:var(--ink);
+ --panel:#d6dce6;--ink:#20293a;--glass:rgba(222,229,239,.86);
+ --edge:rgba(148,162,184,.48);
+ --ambientA:#a094cb;--ambientB:#85aacd;--ambientC:#c6a6c5;
+ background:#d6dce6!important;color:var(--ink);
 }
-body.light.v11-white[data-phase8=dawn]{--ambientA:#e6b6c7;--ambientB:#a6baf3;--ambientC:#f3d5a9}
-body.light.v11-white[data-phase8=day]{--ambientA:#a9cdf4;--ambientB:#b8b2f3;--ambientC:#b1e6db}
-body.light.v11-white[data-phase8=dusk]{--ambientA:#f0c7ae;--ambientB:#b5a8e9;--ambientC:#e6accd}
-body.light.v11-white .ambient{background:linear-gradient(145deg,#fff 0%,#fafbff 48%,#fff 100%)}
+body.light.v11-white[data-phase8=dawn]{--ambientA:#c5a6b7;--ambientB:#9baacb;--ambientC:#d2bb9e}
+body.light.v11-white[data-phase8=day]{--ambientA:#90b0d1;--ambientB:#a2a3cd;--ambientC:#96c2bd}
+body.light.v11-white[data-phase8=dusk]{--ambientA:#cdb09f;--ambientB:#a599c9;--ambientC:#c4a0bd}
+body.light.v11-white .ambient{background:linear-gradient(145deg,#cbd4e2 0%,#d9e0ea 48%,#c4cedd 100%)}
 body.light.v11-white .ambient i:nth-child(1){opacity:.76;background:radial-gradient(ellipse,color-mix(in srgb,var(--ambientA) 68%,transparent),transparent 71%)}
 body.light.v11-white .ambient i:nth-child(2){opacity:.78;background:radial-gradient(ellipse,color-mix(in srgb,var(--ambientB) 70%,transparent),transparent 71%)}
 body.light.v11-white .ambient i:nth-child(3){opacity:.68;background:radial-gradient(ellipse,color-mix(in srgb,var(--ambientC) 67%,transparent),transparent 70%)}
-body.light.v11-white .card{background:var(--glass);border-color:var(--edge);box-shadow:inset 0 1px 0 #fff,0 5px 22px #35436512}
+body.light.v11-white .card{background:var(--glass);border-color:var(--edge);box-shadow:inset 0 1px 0 #dce2eb,0 5px 22px #35436512}
 /* V12.5: restore original ridge artwork in White Ambient, with compositor-only motion. */
 body.light.v11-white .card.hero{
  position:relative;isolation:isolate;overflow:hidden;
- background:#eae9f5;color:#20253a;border-color:#fff;
+ background:#c8ccdf;color:#20293a;border-color:#dce2eb;
 }
 body.light.v11-white .card.hero::before{
  content:"";position:absolute;inset:-7%;z-index:-2;pointer-events:none;
@@ -1435,15 +1435,15 @@ body.light.v11-white .card.hero::before{
 }
 body.light.v11-white .card.hero::after{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(100deg,rgba(255,255,255,.96) 0%,rgba(250,249,255,.89) 33%,rgba(238,235,251,.58) 68%,rgba(226,233,251,.24) 100%),
- radial-gradient(ellipse at 85% 12%,rgba(255,255,255,.65),transparent 62%);
+ background:linear-gradient(100deg,rgba(205,215,232,.88) 0%,rgba(205,215,232,.78) 33%,rgba(182,193,220,.48) 68%,rgba(155,174,205,.18) 100%),
+ radial-gradient(ellipse at 85% 12%,rgba(190,201,222,.30),transparent 62%);
  animation:whiteRidgeLight125 12s ease-in-out infinite alternate;
 }
-body.light.v11-white .card.hero .tag{color:#423761;background:#ffffffbd;border:1px solid #ffffffcc;font-weight:650}
-body.light.v11-white .card.hero .ring>div{background:#fffffff0;color:#20253a}
-body.light.v11-white .card.hero .ring{background:conic-gradient(var(--accent) var(--pct),#ffffff8c 0)}
-body.light.v11-white .card.hero .bar{background:#ffffffb0}
-body.light.v11-white .card.hero small{color:#3f485f}
+body.light.v11-white .card.hero .tag{color:#423761;background:#dbe1ecc9;border:1px solid #c2cadb;font-weight:650}
+body.light.v11-white .card.hero .ring>div{background:#dce3eff2;color:#20293a}
+body.light.v11-white .card.hero .ring{background:conic-gradient(var(--accent) var(--pct),#8d9bb44f 0)}
+body.light.v11-white .card.hero .bar{background:#8d9bb44f}
+body.light.v11-white .card.hero small{color:#36465f}
 @keyframes whiteRidge125{0%{transform:translate3d(-1%,1%,0) scale(1.02)}100%{transform:translate3d(2%,-1%,0) scale(1.10)}}
 @keyframes whiteRidgeLight125{0%{opacity:.95}100%{opacity:1}}
 body.light.v11-white.v11-low .card.hero::before,body.light.v11-white.v11-low .card.hero::after,
@@ -1451,14 +1451,14 @@ body.light.v11-white.motion-off7 .card.hero::before,body.light.v11-white.motion-
 body.light.v11-white.ambient-off .card.hero::before,body.light.v11-white.ambient-off .card.hero::after{animation:none!important;transform:none}
 @media(prefers-reduced-motion:reduce){body.light.v11-white .card.hero::before,body.light.v11-white .card.hero::after{animation:none!important;transform:none}}
 
-body.light.v11-white .card.hero small,body.light.v11-white .card.hero .muted,body.light.v11-white small,body.light.v11-white .muted{color:#535e75}
-body.light.v11-white:not(.glass-off8) #nav{background:linear-gradient(155deg,#ffffffb8,#ffffff65);border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 10px 28px #3e507325}
-body.light.v11-white .ring>div{background:#fff;color:var(--ink)}
+body.light.v11-white .card.hero small,body.light.v11-white .card.hero .muted,body.light.v11-white small,body.light.v11-white .muted{color:#44536a}
+body.light.v11-white:not(.glass-off8) #nav{background:linear-gradient(155deg,#d2dbe9e8,#bac8dce0);border-color:#dce2eb;box-shadow:inset 0 1px 0 #dce2eb,0 10px 28px #3e507325}
+body.light.v11-white .ring>div{background:#dce2eb;color:var(--ink)}
 body.light.v11-white .cal button:not(.lit){color:#30384f}
-body.light.v11-white input:not([type=range]):not([type=color]),body.light.v11-white select,body.light.v11-white textarea{background:#ffffffb0;color:var(--ink);border-color:#9baac444}
-body.light.v11-white .glass-off8,body.light.v11-white.glass-off8 .card{background:#fff}
-body.light.v11-white.glass-off8 #nav{background:#fff}
-body.light.v11-white #launch84{background:radial-gradient(ellipse at 50% 50%,#e6e4fa 0%,#ffffff 75%);color:#24283d}
+body.light.v11-white input:not([type=range]):not([type=color]),body.light.v11-white select,body.light.v11-white textarea{background:#d4dce9;color:var(--ink);border-color:#9baac477}
+body.light.v11-white .glass-off8,body.light.v11-white.glass-off8 .card{background:#dce2eb}
+body.light.v11-white.glass-off8 #nav{background:#dce2eb}
+body.light.v11-white #launch84{background:radial-gradient(ellipse at 50% 50%,#c4c6dc 0%,#d6dce6 75%);color:#24283d}
 body.light.v11-white.v11-low .ambient i,body.light.v11-white.motion-off7 .ambient i{animation:none!important;will-change:auto}
 @media(prefers-reduced-motion:reduce){body.light.v11-white .ambient i{animation:none!important;will-change:auto}}
 </style><style>
@@ -1783,7 +1783,7 @@ if(!locked)render();
 .card.hero.h13-unified[data-scene="aurora"]{--h13-scene:#4ec4a34a}
 .card.hero.h13-unified[data-scene="summit"]{--h13-scene:#b48bff4a}
 body:not(.light) .card.hero.h13-unified{background:linear-gradient(90deg,#24233cdd,#26243c33),linear-gradient(0deg,var(--h13-phase),var(--h13-scene,transparent)),var(--ascend-ridge) center/cover}
-body.light.v11-white .card.hero.h13-unified::after{background:linear-gradient(100deg,#fffffff2,#faf9ffe3 33%,#eeebfb94 68%,#e2e9fb35),linear-gradient(var(--h13-phase),var(--h13-scene,transparent))}
+body.light.v11-white .card.hero.h13-unified::after{background:linear-gradient(100deg,#c9d3e3ed,#c7cfe2cf 33%,#aeb9d680 68%,#a2b2d028),linear-gradient(var(--h13-phase),var(--h13-scene,transparent))}
 .card.hero.h13-unified>.h13-cloud,.card.hero.h13-unified>.h13-aurora{position:absolute;z-index:0;pointer-events:none}
 .card.hero.h13-unified>.ridge126-weather{z-index:0;pointer-events:none}
 .card.hero.h13-unified>:not(.ridge126-weather):not(.h13-cloud):not(.h13-aurora){position:relative;z-index:1}
@@ -1831,4 +1831,15 @@ body.motion-off7 #launch84::before,body.motion-off7 #launch84::after,body.motion
 .horizon-header13>.header-actions8 button{width:38px;height:38px;min-width:0;padding:0}
 @media(max-width:370px){.horizon-header13>.header-actions8 button{width:30px;height:30px}.horizon-header13>.header-actions8{gap:4px}}
 html body main>header.horizon-header13{background:none!important;background-image:none!important;background-color:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-main>header.horizon-header13::before,main>header.horizon-header13::after{content:none!important;display:none!important}</style></body></html>
+main>header.horizon-header13::before,main>header.horizon-header13::after{content:none!important;display:none!important}
+
+/* Horizon soft light finish: preserve readability and ambient motion without white glare. */
+body.light.v11-white .nav .liquid-lens81,body.light.v11-white .nav.liquid-drag81 .liquid-lens81{background:linear-gradient(155deg,#e0e7f1c9,#c1cde47d 48%,#a8b9d46b);border-color:#c0cbe0;box-shadow:inset 0 1px 2px #e4eaf3,inset 0 -2px 4px #687b9b29,0 3px 9px #33446b22}
+body.light.v11-white #nav button[data-tab]{color:#354257;text-shadow:none}
+body.light.v11-white #nav button[data-tab].active{color:#252e5a}
+body.light.v11-white #nav button[data-tab] svg{filter:none}
+body.light.v11-white .primary{background:color-mix(in srgb,var(--accent) 72%,#9eaac1);color:#20233c}
+body.light.v11-white .v11-dial-face,body.light.v11-white .tf11-face{background:linear-gradient(145deg,#dbe3ef,#bccbe0)}
+body.light.v11-white #cal113Editor{background:#d6deeb;color:var(--ink)}
+body.light.v11-white .home114-edit button{background:#d4dce9;color:#303c54}
+body.light.v11-white .cal111 .cal-liquid-lens{background:#bdcbe1b8;border-color:#b5c3da;box-shadow:inset 0 1px 2px #e0e6f0,0 2px 8px #52628722}</style></body></html>
