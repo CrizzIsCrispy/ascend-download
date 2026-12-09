@@ -1,9 +1,9 @@
 {
-  "versionCode": 129,
-  "versionName": "12.9-northern-glow",
+  "versionCode": 131,
+  "versionName": "13.0-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 164550,
-  "sha256": "075c3935ca07bf86e15af99f4f4205ed3b1b4d2793e11fa218bee97a68411930",
-  "date": "2026-12-08",
-  "notes": "Northern Glow V12.9 Weather Restore: independent mountain weather, visible snow rain and wind in both themes, reduced motion static effects, preserved blue tap highlight fix and existing data."
+  "bytes": 180934,
+  "sha256": "3eddc4ddef53d85bfa26a3ec47441d7bdf96a8be9ef5eb3776c3010cb46ccb38",
+  "date": "2026-12-09",
+  "notes": "Horizon V13 Focus Pack: advanced rank progress, personal analytics, search, quick capture, recovery and sync centres, softer light theme and subtle intro. Friends and groups paused."
 }
