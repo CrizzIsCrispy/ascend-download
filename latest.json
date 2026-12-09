@@ -1,9 +1,9 @@
 {
-  "versionCode": 131,
-  "versionName": "13.0-northern-glow",
+  "versionCode": 132,
+  "versionName": "13.1-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 180934,
-  "sha256": "3eddc4ddef53d85bfa26a3ec47441d7bdf96a8be9ef5eb3776c3010cb46ccb38",
+  "bytes": 172742,
+  "sha256": "5237da1e8c3c648a583ec8e787b3923e25ab5910b4748c6ed4b3e243a01a3706",
   "date": "2026-12-09",
-  "notes": "Horizon V13 Focus Pack: advanced rank progress, personal analytics, search, quick capture, recovery and sync centres, softer light theme and subtle intro. Friends and groups paused."
+  "notes": "V13.1: original Growth, Study, Focus and Home layout restored; extra Horizon panels and shortcuts removed. Mountain, ranks, profile customization, original settings, encrypted sync and soft intro retained."
 }
