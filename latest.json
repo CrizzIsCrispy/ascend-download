@@ -1,9 +1,9 @@
 {
-  "versionCode": 133,
-  "versionName": "13.2-northern-glow",
+  "versionCode": 134,
+  "versionName": "13.3-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 176838,
-  "sha256": "d0ee9e2567b46a9435059f6597ed18cb4a4a7ce5895eab6d8f1b997561ca6a39",
+  "bytes": 180934,
+  "sha256": "ab993d6931a764aa83fb5441f6fb57190696c5109739baf3680a1265a3b7c161",
   "date": "2026-12-09",
-  "notes": "V13.2: Gemini Touch Pulse with rainbow sweep and ambient bloom on tap or hold, plus four customizable primary button colours. Original layout, data, sync and soft intro retained."
+  "notes": "V13.3 Connected Fitness preview: compact workout journal, fixed daily check-in XP, optional read-only Health Connect activity summary. Original layout, data and signing retained."
 }
