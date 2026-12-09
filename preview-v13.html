@@ -1844,16 +1844,25 @@ body.h13-home-brand .horizon-header13.h13-brand-visible{background:transparent!i
 body.motion-off7 .horizon-brand13{transition:none!important}
 </style><script id="h13-scroll-brand-script">
 (function(){
- const header=document.querySelector('main>header.horizon-header13'),nav=document.getElementById('nav');if(!header||!nav)return;
- let touchY=null,revealed=false,wasHome=false,lastScroll=window.scrollY||0,touching=false;
+ const header=document.querySelector('main>header.horizon-header13'),nav=document.getElementById('nav'),view=document.getElementById('view');
+ if(!header||!nav||!view)return;
+ let frame=0,anchor=null;
  const home=()=>!!nav.querySelector('[data-tab="home"].active');
- const sync=()=>{const h=home();if(h!==wasHome){revealed=false;wasHome=h;lastScroll=window.scrollY||0}document.body.classList.toggle('h13-home-brand',h);header.classList.toggle('h13-brand-visible',h&&revealed)};
- let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})};
- document.addEventListener('scroll',e=>{if(e.target!==document)return;const offset=window.scrollY||0;if(home()&&!touching){const delta=offset-lastScroll;if(delta<-8)revealed=true;else if(delta>8)revealed=false;schedule()}lastScroll=offset},{passive:true});
- document.addEventListener('touchstart',e=>{touchY=e.touches[0]?.clientY??null;touching=true},{passive:true});
- document.addEventListener('touchmove',e=>{if(touchY===null||!home())return;const delta=(e.touches[0]?.clientY??touchY)-touchY;if(delta>30){revealed=true;schedule();touchY=e.touches[0].clientY}else if(delta<-30){revealed=false;schedule();touchY=e.touches[0].clientY}},{passive:true});
- document.addEventListener('touchend',()=>{touchY=null;touching=false;lastScroll=window.scrollY||0},{passive:true});
- document.addEventListener('touchcancel',()=>{touchY=null;touching=false},{passive:true});
- new MutationObserver(sync).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});sync();
+ const firstWidget=()=>view.querySelector('.h13-unified')||view.querySelector('#h13Dashboard .h13-widget')||view.querySelector('.card');
+ const resize=typeof ResizeObserver==='function'?new ResizeObserver(()=>schedule()):null;
+ function sync(){
+  const h=home(),next=h?firstWidget():null;
+  if(next!==anchor){if(anchor)resize?.unobserve(anchor);anchor=next;if(anchor)resize?.observe(anchor)}
+  const visible=!!(h&&anchor&&anchor.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom);
+  document.body.classList.toggle('h13-home-brand',h);
+  header.classList.toggle('h13-brand-visible',visible);
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}
+ document.addEventListener('scroll',schedule,{capture:true,passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ new MutationObserver(schedule).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(schedule).observe(view,{childList:true});
+ resize?.observe(header);resize?.observe(view);
+ sync();
 })();
 </script><style>main>header.horizon-header13{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style><style id="h13-no-bar-final">html body main>header.horizon-header13,html body main>header.horizon-header13.h13-brand-visible{background:none!important;background-image:none!important;background-color:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}main>header.horizon-header13::before,main>header.horizon-header13::after{content:none!important;display:none!important}</style></body></html>
