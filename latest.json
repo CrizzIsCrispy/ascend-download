@@ -1,9 +1,9 @@
 {
-  "versionCode": 132,
-  "versionName": "13.1-northern-glow",
+  "versionCode": 133,
+  "versionName": "13.2-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 172742,
-  "sha256": "5237da1e8c3c648a583ec8e787b3923e25ab5910b4748c6ed4b3e243a01a3706",
+  "bytes": 176838,
+  "sha256": "d0ee9e2567b46a9435059f6597ed18cb4a4a7ce5895eab6d8f1b997561ca6a39",
   "date": "2026-12-09",
-  "notes": "V13.1: original Growth, Study, Focus and Home layout restored; extra Horizon panels and shortcuts removed. Mountain, ranks, profile customization, original settings, encrypted sync and soft intro retained."
+  "notes": "V13.2: Gemini Touch Pulse with rainbow sweep and ambient bloom on tap or hold, plus four customizable primary button colours. Original layout, data, sync and soft intro retained."
 }
