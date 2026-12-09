@@ -1846,23 +1846,24 @@ body.motion-off7 .horizon-brand13{transition:none!important}
 (function(){
  const header=document.querySelector('main>header.horizon-header13'),nav=document.getElementById('nav'),view=document.getElementById('view');
  if(!header||!nav||!view)return;
- let frame=0,anchor=null;
- const home=()=>!!nav.querySelector('[data-tab="home"].active');
- const firstWidget=()=>view.querySelector('.h13-unified')||view.querySelector('#h13Dashboard .h13-widget')||view.querySelector('.card');
- const resize=typeof ResizeObserver==='function'?new ResizeObserver(()=>schedule()):null;
+ let frame=0,first=null;
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})};
+ const sizes=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;
+ if(sizes)sizes.observe(view);
  function sync(){
-  const h=home(),next=h?firstWidget():null;
-  if(next!==anchor){if(anchor)resize?.unobserve(anchor);anchor=next;if(anchor)resize?.observe(anchor)}
-  const visible=!!(h&&anchor&&anchor.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom);
-  document.body.classList.toggle('h13-home-brand',h);
+  const isHome=!locked&&!!nav.querySelector('[data-tab="home"].active');
+  const widget=isHome?Array.from(view.querySelectorAll('.card,[data-h13widget]')).find(el=>el.getClientRects().length&&el.getBoundingClientRect().height>0):null;
+  if(widget!==first){if(first&&sizes)sizes.unobserve(first);first=widget;if(first&&sizes)sizes.observe(first)}
+  // Reveal only when the entire first visible Home card has scrolled above the sticky header.
+  // Direction and touch gestures are irrelevant: the same position always gives the same state.
+  const visible=!!(isHome&&first&&first.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom);
+  document.body.classList.toggle('h13-home-brand',isHome);
   header.classList.toggle('h13-brand-visible',visible);
  }
- function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}
- document.addEventListener('scroll',schedule,{capture:true,passive:true});
+ window.addEventListener('scroll',schedule,{passive:true,capture:true});
  window.addEventListener('resize',schedule,{passive:true});
  new MutationObserver(schedule).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
  new MutationObserver(schedule).observe(view,{childList:true});
- resize?.observe(header);resize?.observe(view);
  sync();
 })();
 </script><style>main>header.horizon-header13{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style><style id="h13-no-bar-final">html body main>header.horizon-header13,html body main>header.horizon-header13.h13-brand-visible{background:none!important;background-image:none!important;background-color:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}main>header.horizon-header13::before,main>header.horizon-header13::after{content:none!important;display:none!important}</style></body></html>
