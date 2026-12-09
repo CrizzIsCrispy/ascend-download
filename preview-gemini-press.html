@@ -1792,14 +1792,21 @@ body.light.v11-white .cal111 .cal-liquid-lens{background:#bdcbe1b8;border-color:
 /* Local button-edge feedback. No continuous animation when idle. */
 @property --ascend-press-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 .ascend-press-position{position:relative}
-.ascend-press-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:8;opacity:0;transition:opacity 280ms ease-out;box-shadow:0 0 9px #739dff35}
+.ascend-press-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:8;opacity:0;transition:opacity 380ms ease-out;box-shadow:inset 0 0 9px #c2bcff24}
 .ascend-press-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.7px;background:conic-gradient(from var(--ascend-press-angle),#5abde8,#718cf4,#a994ed,#e9a1cf,#84c7e5,#5abde8);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:ascendPressOrbit 1.9s linear infinite}
-.ascend-press-glow.is-lit{opacity:.82;transition:opacity 110ms ease-out}
+/* A soft light spill surrounding the control, independent of its fill colour. */
+button.ascend-press-active{overflow:visible!important}
+.ascend-press-glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.52;box-shadow:-8px -5px 22px 5px #45baff9e,8px 3px 25px 5px #ac75ff8a,-3px 10px 24px 3px #e78fc76e,inset 0 0 9px 2px #b9c4ff38;transition:opacity 340ms ease-out;animation:ascendAmbientDrift 2.6s ease-in-out infinite alternate}
+.ascend-press-glow.is-lit{opacity:.92;transition:opacity 130ms ease-out}
+.ascend-press-glow.is-held::before{opacity:1}
+.ascend-press-glow.is-held{box-shadow:inset 0 0 12px #b9c4ff42}
+@keyframes ascendAmbientDrift{from{transform:translate3d(-1px,-1px,0) scale(1.01)}to{transform:translate3d(1px,1px,0) scale(1.035)}}
+body.light .ascend-press-glow::before{box-shadow:-7px -4px 20px 4px #267bd28c,7px 4px 23px 4px #9351d17d,-2px 8px 21px 3px #d465a870,inset 0 0 9px 2px #7896e63a}
 body.light .ascend-press-glow.is-lit{opacity:.9}
 @keyframes ascendPressOrbit{to{--ascend-press-angle:360deg}}
 @supports not (mask-composite:exclude){.ascend-press-glow::after{background:none;border:2px solid #928fea}}
-@media(prefers-reduced-motion:reduce){.ascend-press-glow,.ascend-press-glow::after{animation:none!important;transition:none!important}}
-body.motion-off7 .ascend-press-glow,body.motion-off7 .ascend-press-glow::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.ascend-press-glow,.ascend-press-glow::before,.ascend-press-glow::after{animation:none!important;transition:none!important}}
+body.motion-off7 .ascend-press-glow,body.motion-off7 .ascend-press-glow::before,body.motion-off7 .ascend-press-glow::after,body.v11-low .ascend-press-glow,body.v11-low .ascend-press-glow::before,body.v11-low .ascend-press-glow::after{animation:none!important;transition:none!important}
 
 
 /* Primary action palette: independent of the existing theme accent. */
@@ -1818,7 +1825,7 @@ body[data-ascend-button-tone]:not([data-ascend-button-tone="original"]) button.p
 'use strict';
 const active=new Map(),byButton=new WeakMap();
 const target='button.primary,button.search8-trigger,button#avatar';
-function remove(state){if(!state)return;clearTimeout(state.delay);clearTimeout(state.cleanup);state.ring.remove();if(state.positioned)state.button.classList.remove('ascend-press-position');if(byButton.get(state.button)===state)byButton.delete(state.button)}
+function remove(state){if(!state)return;clearTimeout(state.delay);clearTimeout(state.cleanup);clearTimeout(state.hold);state.ring.remove();state.button.classList.remove('ascend-press-active');if(state.positioned)state.button.classList.remove('ascend-press-position');if(byButton.get(state.button)===state)byButton.delete(state.button)}
 function start(e){
  if(e.isPrimary===false||e.button!==0||!(e.target instanceof Element)||locked)return;
  const button=e.target.closest(target);
@@ -1827,15 +1834,16 @@ function start(e){
  const prior=byButton.get(button);if(prior)remove(prior);
  const ring=document.createElement('span');ring.className='ascend-press-glow';ring.setAttribute('aria-hidden','true');
  const positioned=getComputedStyle(button).position==='static';if(positioned)button.classList.add('ascend-press-position');
- button.append(ring);
- const state={button,ring,positioned,start:performance.now(),x:e.clientX,y:e.clientY,delay:0,cleanup:0};
+ button.classList.add('ascend-press-active');button.append(ring);
+ const state={button,ring,positioned,start:performance.now(),x:e.clientX,y:e.clientY,delay:0,cleanup:0,hold:0};
  byButton.set(button,state);active.set(e.pointerId,state);
  requestAnimationFrame(()=>{if(byButton.get(button)===state)ring.classList.add('is-lit')});
+ state.hold=setTimeout(()=>{if(active.get(e.pointerId)===state&&button.isConnected)ring.classList.add('is-held')},220);
 }
 function end(id,immediate=false){
- const state=active.get(id);if(!state)return;active.delete(id);
+ const state=active.get(id);if(!state)return;active.delete(id);clearTimeout(state.hold);
  if(immediate||!state.button.isConnected){remove(state);return}
- state.delay=setTimeout(()=>{if(byButton.get(state.button)!==state)return;state.ring.classList.remove('is-lit');state.cleanup=setTimeout(()=>remove(state),300)},Math.max(0,145-(performance.now()-state.start)));
+ state.delay=setTimeout(()=>{if(byButton.get(state.button)!==state)return;state.ring.classList.remove('is-lit','is-held');state.cleanup=setTimeout(()=>remove(state),410)},Math.max(0,145-(performance.now()-state.start)));
 }
 document.addEventListener('pointerdown',start,{capture:true,passive:true});
 document.addEventListener('pointermove',e=>{const s=active.get(e.pointerId);if(s&&Math.hypot(e.clientX-s.x,e.clientY-s.y)>16)end(e.pointerId,true)},{capture:true,passive:true});
