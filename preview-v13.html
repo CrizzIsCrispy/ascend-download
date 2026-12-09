@@ -1854,9 +1854,9 @@ body.motion-off7 .horizon-brand13{transition:none!important}
   const isHome=!locked&&!!nav.querySelector('[data-tab="home"].active');
   const widget=isHome?Array.from(view.querySelectorAll('.card,[data-h13widget]')).find(el=>el.getClientRects().length&&el.getBoundingClientRect().height>0):null;
   if(widget!==first){if(first&&sizes)sizes.unobserve(first);first=widget;if(first&&sizes)sizes.observe(first)}
-  // Reveal only when the entire first visible Home card has scrolled above the sticky header.
+  // Show the brand in the top-widget area only; hide it as soon as that widget passes the header.
   // Direction and touch gestures are irrelevant: the same position always gives the same state.
-  const visible=!!(isHome&&first&&first.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom);
+  const visible=!!(isHome&&first&&first.getBoundingClientRect().bottom>header.getBoundingClientRect().bottom);
   document.body.classList.toggle('h13-home-brand',isHome);
   header.classList.toggle('h13-brand-visible',visible);
  }
