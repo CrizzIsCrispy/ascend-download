@@ -1,9 +1,9 @@
 {
-  "versionCode": 134,
-  "versionName": "13.3-northern-glow",
+  "versionCode": 135,
+  "versionName": "13.4-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 180934,
-  "sha256": "ab993d6931a764aa83fb5441f6fb57190696c5109739baf3680a1265a3b7c161",
-  "date": "2026-12-09",
-  "notes": "V13.3 Connected Fitness preview: compact workout journal, fixed daily check-in XP, optional read-only Health Connect activity summary. Original layout, data and signing retained."
+  "sha256": "03c2334dadc5da926a225b538661270dc0806f93988bb0aed638ac4dc8cc5bb6",
+  "date": "2026-12-11",
+  "notes": "V13.4: fixes a floating Gemini glow when opening dialogs or the keyboard; keeps the normal touch pulse, Fitness and existing data."
 }
