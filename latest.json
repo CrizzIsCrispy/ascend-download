@@ -1,9 +1,9 @@
 {
-  "versionCode": 135,
-  "versionName": "13.4-northern-glow",
+  "versionCode": 136,
+  "versionName": "13.5-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 180934,
-  "sha256": "03c2334dadc5da926a225b538661270dc0806f93988bb0aed638ac4dc8cc5bb6",
+  "bytes": 185030,
+  "sha256": "ab3ab8a22527ebfd5fdd46c8dd3b7bd91e5b1d5c825332d176e37fa823d21eaf",
   "date": "2026-12-11",
-  "notes": "V13.4: fixes a floating Gemini glow when opening dialogs or the keyboard; keeps the normal touch pulse, Fitness and existing data."
+  "notes": "V13.5: original slow Gemini glow fades underneath modal blur; adds a first-run and Advanced Settings device performance checker, optional visual reductions and existing Fitness."
 }
