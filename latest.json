@@ -1,9 +1,9 @@
 {
-  "versionCode": 141,
-  "versionName": "14.1-northern-glow",
+  "versionCode": 142,
+  "versionName": "14.2-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 242374,
-  "sha256": "e304ade19828d955636ccb74ed47b7be2d302538895e6f5a96e5f0b695f2ab43",
+  "sha256": "2bf7b9010600f6fe0110bad9db65964dfa4fd16e68d93e310879beb3ef811b12",
   "date": "2026-12-14",
-  "notes": "V14.1: exact Lock In Tutorial V23 preview interface, including interactive guides, study/break cycles, task stopwatch, AMOLED and liquid glass. Existing Android storage and signing retained."
+  "notes": "V14.2: lower the Lock In header below the Android status bar. Original V23 design and timer controls retained."
 }
