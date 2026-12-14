@@ -1903,12 +1903,12 @@ const active=new Map(),visible=new Set();
 const target='button.primary,button.search8-trigger,button#avatar';
 // V13.5: preserve the original glow in its own layer, behind any new modal.
 function currentDialog(){return [...document.querySelectorAll('dialog[open]')].filter(d=>{try{return d.matches(':modal')}catch{return true}}).pop()||null}
-function eligible(e){if(locked||document.body.classList.contains('perf135-glow-off')||!(e.target instanceof Element))return null;const b=e.target.closest(target),dialog=currentDialog();return b&&!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&!b.closest('.cal111,.nav')&&(!dialog||dialog.contains(b))?b:null}
+function eligible(e){if(locked||tab==='focus'||document.body.classList.contains('perf135-glow-off')||!(e.target instanceof Element))return null;const b=e.target.closest(target),dialog=currentDialog();return b&&!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&!b.closest('.cal111,.nav')&&(!dialog||dialog.contains(b))?b:null}
 function remove(state){if(!state)return;clearTimeout(state.hold);clearTimeout(state.cleanup);cancelAnimationFrame(state.frame);visible.delete(state);if(active.get(state.id)===state)active.delete(state.id);try{if(state.aura.matches(':popover-open'))state.aura.hidePopover()}catch{}state.aura.remove()}
 function clearPulses(){for(const state of [...visible])remove(state)}
 function prunePulses(){for(const state of [...visible]){
- if(locked||!state.aura.isConnected||state.dialog&&!state.dialog.open||document.body.classList.contains('perf135-glow-off')){remove(state);continue}
- if(!state.button.isConnected||currentDialog()!==state.dialog)release(state);
+ if(locked||tab==='focus'||!state.aura.isConnected||!state.button.isConnected||state.dialog&&!state.dialog.open||document.body.classList.contains('perf135-glow-off')){remove(state);continue}
+ if(currentDialog()!==state.dialog)remove(state);
 }}
 function align(state){const r=state.button.getBoundingClientRect();if(!r.width||!r.height)return false;const aura=state.aura;let x0=r.left,y0=r.top;
  if(state.local){const d=state.dialog.getBoundingClientRect();x0-=d.left+state.dialog.clientLeft-state.dialog.scrollLeft;y0-=d.top+state.dialog.clientTop-state.dialog.scrollTop}
@@ -1923,7 +1923,7 @@ function start(button,id,x,y){
  if(dialog){state.local=true;aura.style.position='absolute';dialog.append(aura)}else document.body.append(aura);
  visible.add(state);active.set(id,state);if(!align(state)){remove(state);return null}
  state.hold=setTimeout(()=>{if(active.get(id)===state&&currentDialog()===state.dialog)aura.classList.add('is-held')},180);
- state.frame=requestAnimationFrame(function follow(){if(!visible.has(state))return;if(locked||state.dialog&&!state.dialog.open){remove(state);return}if(currentDialog()===state.dialog&&button.isConnected){if(!align(state))release(state)}else release(state);state.frame=requestAnimationFrame(follow)});
+ state.frame=requestAnimationFrame(function follow(){if(!visible.has(state))return;if(locked||tab==='focus'||!button.isConnected||state.dialog&&!state.dialog.open||currentDialog()!==state.dialog){remove(state);return}if(!align(state)){remove(state);return}if(visible.has(state))state.frame=requestAnimationFrame(follow)});
  return state;
 }
 function release(state){if(!state||state.released)return;state.released=true;if(active.get(state.id)===state)active.delete(state.id);clearTimeout(state.hold);
@@ -1950,7 +1950,7 @@ function applyTone(){document.body.dataset.ascendButtonTone=tone()}
 window.ascendButtonTone=function(value){if(locked||!tones.some(t=>t[0]===value))return;p().v11={...(p().v11||{}),buttonTone:value};save();render()};
 const oldAppearance=window.v11Appearance;
 window.v11Appearance=function(){if(locked)return '';return oldAppearance() + card('<h2>Button colour</h2><p class="muted">Choose a colour for primary action buttons independently of your accent. Tap or hold the sample to preview the Gemini glow.</p><div class="ascend-tone-grid">'+tones.map(([id,name,hex])=>'<button aria-pressed="'+(tone()===id)+'" onclick="ascendButtonTone(\''+id+'\')"><span class="ascend-tone-swatch" style="--swatch:'+hex+'"></span><span>'+name+'<small>'+(tone()===id?'Selected':'Choose')+'</small></span></button>').join('')+'</div><button type="button" class="primary ascend-tone-demo">Tap or hold to preview</button>')};
-const renderBeforeTone=render;render=function(){const result=renderBeforeTone.apply(this,arguments);applyTone();return result};applyTone();
+const renderBeforeTone=render;render=function(){const result=renderBeforeTone.apply(this,arguments);applyTone();prunePulses();return result};applyTone();
 
 })();
 </script><style id="living-growth136">.growth136-row{padding:9px 0}.growth136-track{height:9px;position:relative;background:color-mix(in srgb,var(--accent) 8%,var(--panel));border-radius:12px;overflow:hidden;margin:7px 0 3px}.growth136-track i{position:absolute;inset:0 auto 0 0;border-radius:12px}.growth136-earned{background:color-mix(in srgb,var(--accent) 26%,var(--panel));border:1px dashed color-mix(in srgb,var(--accent) 70%,transparent)}.growth136-current{background:var(--accent);transition:width .65s ease}.growth136-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:inherit;margin:0 0 8px}.growth136-legend span{display:flex;align-items:center;gap:5px}.growth136-legend i{height:8px;width:15px;background:var(--accent);border-radius:4px}.growth136-legend i.dashed{background:none;border:1px dashed var(--accent)}.growth136-info{margin-top:10px}.growth136-info summary{font-size:13px}@media(prefers-reduced-motion:reduce){.growth136-current{transition:none}}body.motion-off7 .growth136-current{transition:none}</style><style>
@@ -3049,4 +3049,7 @@ window.li15SyncEnvironment=function(){oldEnvironment?.();sync()};
 document.addEventListener('visibilitychange',sync);
 sync();
 })();
-</script></body></html>
+</script><style id="li20-glow-fix">
+body.li138-full .ascend-ambient-portal,body.li15-open .ascend-ambient-portal{display:none!important;animation:none!important}
+#view.li138-live .v11-dial-actions,#view.li138-live .tf11-actions{position:relative;isolation:isolate}
+</style></body></html>
