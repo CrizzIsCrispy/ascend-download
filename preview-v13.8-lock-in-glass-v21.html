@@ -2965,7 +2965,7 @@ function pill(group,previous){
   settle(i);buttons[i].click();glassCarry=null
  }
  group.addEventListener('pointerdown',down,{passive:true});group.addEventListener('pointermove',move,{passive:false});group.addEventListener('pointerup',up);
- group.addEventListener('pointercancel',cancel);group.addEventListener('lostpointercapture',cancel);
+ group.addEventListener('pointercancel',e=>{if(gesture?.id===e.pointerId)cancel()});group.addEventListener('lostpointercapture',e=>{if(e.target===group&&gesture?.id===e.pointerId)cancel()});
  group.addEventListener('pointerleave',()=>{if(gesture&&!gesture.drag)cancel()});
  glassControllers.set(group,{resize});
  if(!measure())return selected;
