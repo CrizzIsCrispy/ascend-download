@@ -2867,7 +2867,7 @@ window.li17Refresh();
 #view.li19-running .li17-main .v11-ring,#view.li19-running .li17-main .tf11-dial{isolation:isolate}
 #view.li19-running .li17-main .v11-ring::after,#view.li19-running .li17-main .tf11-dial::after{content:"";position:absolute;inset:-5px;border:1px solid var(--li11-color,#a9cfee);border-radius:50%;pointer-events:none;animation:li19-breathe 4.8s ease-in-out infinite}
 #view .li17-main .li14-modes,#view .li17-main .tf11-mode{position:relative;isolation:isolate}
-#view .li17-main .li19-mode-pill{position:absolute;z-index:-1;pointer-events:none;border-radius:999px;background:color-mix(in srgb,var(--li11-color,#a9cfee) 17%,var(--panel));border:1px solid color-mix(in srgb,var(--li11-color,#a9cfee) 45%,transparent);transition:transform .34s cubic-bezier(.2,.75,.22,1),width .34s,height .34s}
+#view .li17-main .li19-mode-pill{position:absolute;left:0;top:0;box-sizing:border-box;z-index:-1;pointer-events:none;border-radius:999px;background:color-mix(in srgb,var(--li11-color,#a9cfee) 17%,var(--panel));border:1px solid color-mix(in srgb,var(--li11-color,#a9cfee) 45%,transparent);transition:transform .34s cubic-bezier(.2,.75,.22,1),width .34s,height .34s}
 #view .li17-main .li19-mode-ready>button{background:transparent!important;box-shadow:none!important;border-color:transparent!important;color:var(--ink)!important}
 #view .li17-main .li19-mode-ready>button.primary,#view .li17-main .li19-mode-ready>button[aria-pressed=true]{font-weight:700}
 #view .li17-main .li17-more>summary:after{content:"+";transition:transform .32s cubic-bezier(.2,.8,.2,1)}
@@ -2886,9 +2886,10 @@ window.li17Refresh();
 @keyframes li19-backdrop{from{opacity:0}to{opacity:1}}
 @keyframes li19-complete-ring{from{opacity:.6;transform:scale(.85)}to{opacity:0;transform:scale(1.8)}}
 @keyframes li19-amoled{from{opacity:0}to{opacity:1}}
-body.motion-off7 #view .li17-main *,body.v11-low #view .li17-main *,body.motion-off7 #li15-display,body.v11-low #li15-display{animation:none!important;transition:none!important}
+body.motion-off7 #view .li17-main *,body.v11-low #view .li17-main *,body.motion-off7 #view .li10-summary,body.v11-low #view .li10-summary,body.motion-off7 #li15-display,body.v11-low #li15-display{animation:none!important;transition:none!important}
+body.motion-off7 #view .li10-summary-icon:after,body.v11-low #view .li10-summary-icon:after{animation:none!important;opacity:0}
 body.motion-off7 #view.li19-running .v11-ring:after,body.v11-low #view.li19-running .v11-ring:after,body.motion-off7 #view.li19-running .tf11-dial:after,body.v11-low #view.li19-running .tf11-dial:after{animation:none!important;opacity:.08}
-@media(prefers-reduced-motion:reduce){#view .li17-main *,#view .li10-summary*,#li15-display,#li16-actions button{animation:none!important;transition:none!important}#view.li19-running .v11-ring:after,#view.li19-running .tf11-dial:after{animation:none!important;opacity:.08}}
+@media(prefers-reduced-motion:reduce){#view .li17-main *,#view .li17-more>summary:after,#view .li10-summary,#view .li10-summary *,#view .li10-summary-icon:after,#li15-display,#li16-actions button{animation:none!important;transition:none!important}#view.li19-running .v11-ring:after,#view.li19-running .tf11-dial:after{animation:none!important;opacity:.08}}
 </style>
 <script id="li19-motion-js">
 (function(){
