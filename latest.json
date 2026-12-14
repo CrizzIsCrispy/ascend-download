@@ -1,9 +1,9 @@
 {
-  "versionCode": 137,
-  "versionName": "13.6-northern-glow",
+  "versionCode": 138,
+  "versionName": "13.7-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 185030,
-  "sha256": "c7a87e2a6dfd5515d97db694824ba2b5abe79f4523e82d3fa7e5a9d0f84f90bb",
-  "date": "2026-12-12",
-  "notes": "V13.6: Living Growth shows a gradually fading recent-activity overlay alongside permanent XP and ranks. Includes lifetime view, Adaptive Performance and existing Fitness."
+  "bytes": 193222,
+  "sha256": "9d0ba4f4e8af85d122d0ceddddce03a3f495ecbb08d672f95f868eaccbd176d7",
+  "date": "2026-12-14",
+  "notes": "V13.7: native timer completion sound and notifications for Focus, break and task countdowns. Optional alert controls and precise alarm permissions; existing Growth and Fitness retained."
 }
