@@ -2085,39 +2085,61 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)window.tim
 sync(true);status();
 })();
 </script><style id="lockin138-css">
-#lockin138-entry{position:fixed;inset:0 0 auto;height:var(--lockin-height,85vh);z-index:90;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#192b40 0%,#10151f 52%,#0d1019 100%);color:#e7f3ff;animation:lockin138-cover 1.82s both;isolation:isolate}
-body.light #lockin138-entry{background:radial-gradient(ellipse at 50% 48%,#d6e9f7,#f2f6fb 75%);color:#263d57}
-#lockin138-entry .lockin138-center{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;transform:translateY(-1vh);width:100%}
-#lockin138-entry .lockin138-orbit{position:absolute;left:50%;top:51px;width:145px;height:145px;margin:-72px 0 0 -72px;border:1px solid #a9d7ff66;border-radius:50%;animation:lockin138-ripple 1.32s .12s both}
-#lockin138-entry .lockin138-orbit.two{animation-delay:.28s}
-#lockin138-entry svg{width:82px;height:82px;overflow:visible;filter:drop-shadow(0 0 17px #8ec8ff88);animation:lockin138-icon 1.56s both}
+#lockin138-entry{position:fixed;inset:0 0 auto;height:var(--lockin-height,85vh);z-index:90;overflow:hidden;pointer-events:none;color:#e7f3ff;isolation:isolate}
+#lockin138-entry:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#192b40 0%,#10151f 52%,#0d1019 100%);animation:lockin138-cover 2.15s both}
+body.light #lockin138-entry{color:#263d57}
+body.light #lockin138-entry:before{background:radial-gradient(ellipse at 50% 48%,#d6e9f7,#f2f6fb 75%)}
+#lockin138-entry .lockin138-center{position:absolute;inset:0;display:grid;place-items:center}
+#lockin138-entry svg{position:absolute;left:50%;top:calc(50% - 67px);width:82px;height:82px;margin:-41px;overflow:visible;filter:drop-shadow(0 0 17px #8ec8ff88);animation:lockin138-icon 1.97s both}
 #lockin138-entry .lockin138-shackle{transform-box:fill-box;transform-origin:85% 100%;animation:lockin138-close .62s .06s both}
-#lockin138-entry .lockin138-word{font:850 clamp(42px,12vw,80px)/1 system-ui,sans-serif;letter-spacing:.07em;margin:29px 0 11px;animation:lockin138-word 1.66s both}
-#lockin138-entry .lockin138-sub{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.24em;opacity:.7;animation:lockin138-sub 1.55s both}
-@keyframes lockin138-cover{0%{opacity:0}11%,69%{opacity:1}100%{opacity:0}}
-@keyframes lockin138-ripple{0%{transform:scale(.45);opacity:0}27%{opacity:.8}100%{transform:scale(2.6);opacity:0}}
-@keyframes lockin138-icon{0%{opacity:0;transform:scale(.72) translateY(12px)}26%{opacity:1;transform:scale(1.06)}38%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-12px)}}
+#lockin138-entry .lockin138-orbit{position:absolute;left:50%;top:calc(50% - 67px);width:145px;height:145px;margin:-72.5px;border:1px solid #a9d7ff90;border-radius:50%;animation:lockin138-ripple 1.65s .12s both}
+#lockin138-entry .lockin138-orbit.two{animation-delay:.28s}
+#lockin138-entry .lockin138-word{position:absolute;left:50%;top:calc(50% + 35px);font:850 clamp(42px,12vw,80px)/1 system-ui,sans-serif;letter-spacing:.07em;white-space:nowrap;transform-origin:center;animation:lockin138-word 2.02s both}
+#lockin138-entry .lockin138-sub{position:absolute;left:50%;top:calc(50% + 91px);transform:translateX(-50%);white-space:nowrap;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.24em;animation:lockin138-sub 1.5s both}
+@keyframes lockin138-cover{0%{opacity:0}9%,47%{opacity:1}83%{opacity:.15}100%{opacity:0}}
+@keyframes lockin138-ripple{0%{transform:scale(.45);opacity:0}28%{opacity:.85;transform:scale(1.16)}55%{opacity:.5;transform:scale(1.45)}100%{transform:translate(var(--dial-x),var(--dial-y)) scale(var(--dial-scale));opacity:0}}
+@keyframes lockin138-icon{0%{opacity:0;transform:scale(.72)}22%{opacity:1;transform:scale(1.06)}39%,52%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--dial-x),var(--dial-y)) scale(.58)}}
 @keyframes lockin138-close{0%,18%{transform:rotate(-31deg) translateY(-5px)}72%{transform:rotate(2deg)}100%{transform:rotate(0)}}
-@keyframes lockin138-word{0%,16%{opacity:0;transform:translateY(14px) scale(.94)}41%,78%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-12px) scale(1.05)}}
-@keyframes lockin138-sub{0%,27%{opacity:0;transform:translateY(7px)}50%,76%{opacity:.7;transform:translateY(0)}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){#lockin138-entry{display:none!important}}
+@keyframes lockin138-word{0%,12%{opacity:0;transform:translate(-50%,-50%) scale(.88)}32%,50%{opacity:1;transform:translate(-50%,-50%) scale(1)}94%{opacity:0;transform:translate(calc(-50% + var(--title-x)),calc(-50% + var(--title-y))) scale(var(--title-scale))}100%{opacity:0}}
+@keyframes lockin138-sub{0%,25%{opacity:0;transform:translate(-50%,7px)}48%,70%{opacity:.7;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+#view.lockin138-arrive>h2:first-child{animation:lockin138-heading 2.12s both}
+#view.lockin138-arrive .v11-focus-card{animation:lockin138-card 2.2s both}
+#view.lockin138-arrive .v11-ring,#view.lockin138-arrive .tf11-dial{animation:lockin138-dial 2.23s both}
+#view.lockin138-arrive .v11-dial-ticks,#view.lockin138-arrive .tf11-ticks{animation:lockin138-ticks 2.26s both}
+#view.lockin138-arrive .v11-dial-face,#view.lockin138-arrive .tf11-face{animation:lockin138-face 2.22s both}
+#view.lockin138-arrive .v11-focus-card input,#view.lockin138-arrive .v11-focus-card select,#view.lockin138-arrive .v11-focus-card button{animation:lockin138-controls 2.32s both}
+#view.lockin138-arrive>.card:not(.v11-focus-card){animation:lockin138-controls 2.35s both}
+@keyframes lockin138-heading{0%,59%{opacity:0;transform:translateY(8px)}91%,100%{opacity:1;transform:none}}
+@keyframes lockin138-card{0%,40%{opacity:0;transform:translateY(14px) scale(.985)}76%,100%{opacity:1;transform:none}}
+@keyframes lockin138-dial{0%,43%{opacity:0;transform:scale(.83)}83%{opacity:1;transform:scale(1.015)}100%{opacity:1;transform:scale(1)}}
+@keyframes lockin138-ticks{0%,48%{opacity:0;transform:rotate(-19deg) scale(.94)}91%,100%{opacity:1;transform:none}}
+@keyframes lockin138-face{0%,58%{opacity:0;transform:scale(.96)}94%,100%{opacity:1;transform:none}}
+@keyframes lockin138-controls{0%,66%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+#view.lockin138-live:not(.lockin138-arrive) .v11-dial-ticks:after,#view.lockin138-live:not(.lockin138-arrive) .tf11-ticks:after{content:"";position:absolute;inset:1%;border:1px solid currentColor;border-radius:50%;box-shadow:0 0 12px currentColor;pointer-events:none;animation:lockin138-breathe 4.6s ease-in-out infinite}
+@keyframes lockin138-breathe{0%,100%{opacity:.025;transform:scale(1)}50%{opacity:.2;transform:scale(1.025)}}
+body.motion-off7 #view.lockin138-live .v11-dial-ticks:after,body.motion-off7 #view.lockin138-live .tf11-ticks:after{animation:none!important;display:none}
+@media(prefers-reduced-motion:reduce){#lockin138-entry{display:none!important}#view.lockin138-arrive *,#view.lockin138-live .v11-dial-ticks:after,#view.lockin138-live .tf11-ticks:after{animation:none!important}}
 </style><script>
 (function(){
 "use strict";
-let generation=0, frame=0, clearTimer=0;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const originalGo=go;
-function clearEntry(){generation++;cancelAnimationFrame(frame);clearTimeout(clearTimer);document.getElementById('lockin138-entry')?.remove()}
+let generation=0,frame=0,clearTimer=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),originalGo=go;
+const view=()=>document.getElementById('view');
+function clearEntry(){generation++;cancelAnimationFrame(frame);clearTimeout(clearTimer);document.getElementById('lockin138-entry')?.remove();view()?.classList.remove('lockin138-arrive','lockin138-live')}
 function allowed(){return !locked&&tab==='focus'&&!reduce.matches&&!document.body.classList.contains('motion-off7')&&!p().v11?.low&&dawnSettings7(p()).motion!==false}
 function showEntry(){
  if(!allowed())return;
- const nav=document.getElementById('nav'),el=document.createElement('div');
+ const nav=document.getElementById('nav'),v=view(),el=document.createElement('div');
+ if(!v||!nav)return;
+ const h=Math.max(1,nav.getBoundingClientRect().top),cx=innerWidth/2,cy=h/2-67,wy=h/2+35;
+ const dial=v.querySelector('.v11-ring,.tf11-dial'),title=v.querySelector('h2'),d=dial?.getBoundingClientRect(),t=title?.getBoundingClientRect();
  el.id='lockin138-entry';el.setAttribute('aria-hidden','true');
- el.style.setProperty('--lockin-height',Math.max(0,nav.getBoundingClientRect().top)+'px');
+ const wordSize=Math.max(42,Math.min(innerWidth*.12,80)),titleSize=t?parseFloat(getComputedStyle(title).fontSize):26;
+ const titleCenter=t?Math.min(t.right,t.left+titleSize*2.6):cx;
+ for(const [k,n] of Object.entries({'--lockin-height':h+'px','--dial-x':(d?d.left+d.width/2-cx:0)+'px','--dial-y':(d?d.top+d.height/2-cy:0)+'px','--dial-scale':d?d.width/145:1.8,'--title-x':(titleCenter-cx)+'px','--title-y':(t?t.top+t.height/2-wy:0)+'px','--title-scale':titleSize/wordSize}))el.style.setProperty(k,String(n));
  el.innerHTML='<div class="lockin138-center"><i class="lockin138-orbit"></i><i class="lockin138-orbit two"></i><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="lockin138-shackle" d="M25 38V25a15 15 0 0 1 30 0v13"/><rect x="18" y="37" width="44" height="34" rx="10"/><circle cx="40" cy="49" r="3" fill="currentColor" stroke="none"/><path d="M40 52v7"/></svg><div class="lockin138-word">LOCK IN.</div><div class="lockin138-sub">ONE TASK. YOUR PACE.</div></div>';
- document.body.append(el);
- el.addEventListener('animationend',e=>{if(e.target===el)el.remove()});
- clearTimer=setTimeout(()=>el.remove(),2000);
+ v.classList.add('lockin138-arrive','lockin138-live');document.body.append(el);
+ clearTimer=setTimeout(()=>{el.remove();v.classList.remove('lockin138-arrive');if(!allowed())v.classList.remove('lockin138-live')},2400);
 }
 function onLanding(){
  const token=generation,start=performance.now();
