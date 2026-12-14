@@ -1,9 +1,9 @@
 {
-  "versionCode": 138,
-  "versionName": "13.7-northern-glow",
+  "versionCode": 140,
+  "versionName": "14.0-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 193222,
-  "sha256": "9d0ba4f4e8af85d122d0ceddddce03a3f495ecbb08d672f95f868eaccbd176d7",
+  "bytes": 197318,
+  "sha256": "948ecf0592924c471878b8a54baa822b1f1279ddcb08955860d3074908bd08f9",
   "date": "2026-12-14",
-  "notes": "V13.7: native timer completion sound and notifications for Focus, break and task countdowns. Optional alert controls and precise alarm permissions; existing Growth and Fitness retained."
+  "notes": "V14: Lock In with task selection, countdown and stopwatch, study break, AMOLED display, ambient animation, interactive guide and Growth integration. Existing native timer alerts and profile data retained."
 }
