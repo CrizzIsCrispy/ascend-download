@@ -1,9 +1,9 @@
 {
-  "versionCode": 136,
-  "versionName": "13.5-northern-glow",
+  "versionCode": 137,
+  "versionName": "13.6-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 185030,
-  "sha256": "ab3ab8a22527ebfd5fdd46c8dd3b7bd91e5b1d5c825332d176e37fa823d21eaf",
-  "date": "2026-12-11",
-  "notes": "V13.5: original slow Gemini glow fades underneath modal blur; adds a first-run and Advanced Settings device performance checker, optional visual reductions and existing Fitness."
+  "sha256": "c7a87e2a6dfd5515d97db694824ba2b5abe79f4523e82d3fa7e5a9d0f84f90bb",
+  "date": "2026-12-12",
+  "notes": "V13.6: Living Growth shows a gradually fading recent-activity overlay alongside permanent XP and ranks. Includes lifetime view, Adaptive Performance and existing Fitness."
 }
