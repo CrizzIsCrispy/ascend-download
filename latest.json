@@ -1,9 +1,9 @@
 {
-  "versionCode": 140,
-  "versionName": "14.0-northern-glow",
+  "versionCode": 141,
+  "versionName": "14.1-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 197318,
-  "sha256": "948ecf0592924c471878b8a54baa822b1f1279ddcb08955860d3074908bd08f9",
+  "bytes": 242374,
+  "sha256": "e304ade19828d955636ccb74ed47b7be2d302538895e6f5a96e5f0b695f2ab43",
   "date": "2026-12-14",
-  "notes": "V14: Lock In with task selection, countdown and stopwatch, study break, AMOLED display, ambient animation, interactive guide and Growth integration. Existing native timer alerts and profile data retained."
+  "notes": "V14.1: exact Lock In Tutorial V23 preview interface, including interactive guides, study/break cycles, task stopwatch, AMOLED and liquid glass. Existing Android storage and signing retained."
 }
