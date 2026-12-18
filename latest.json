@@ -1,9 +1,9 @@
 {
-  "versionCode": 142,
-  "versionName": "14.2-northern-glow",
+  "versionCode": 143,
+  "versionName": "14.3-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 242374,
-  "sha256": "2bf7b9010600f6fe0110bad9db65964dfa4fd16e68d93e310879beb3ef811b12",
-  "date": "2026-12-14",
-  "notes": "V14.2: lower the Lock In header below the Android status bar. Original V23 design and timer controls retained."
+  "bytes": 254998,
+  "sha256": "f4469491cf26e1fd0736657956b9d4e3c34665724373d7a445cf29914d9ccaaf",
+  "date": "2026-12-18",
+  "notes": "V14.3: Android home-screen widgets for Today progress and Lock In, with private vault protection. Existing data and focus controls retained."
 }
