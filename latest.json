@@ -1,9 +1,9 @@
 {
-  "versionCode": 143,
-  "versionName": "14.3-northern-glow",
+  "versionCode": 144,
+  "versionName": "14.4-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 254998,
-  "sha256": "f4469491cf26e1fd0736657956b9d4e3c34665724373d7a445cf29914d9ccaaf",
+  "bytes": 255110,
+  "sha256": "eaae27b9a86e83a8ffb7eea7b32ba0bbeb4ce2aa7bc666b7b71551e3bc019eaa",
   "date": "2026-12-18",
-  "notes": "V14.3: Android home-screen widgets for Today progress and Lock In, with private vault protection. Existing data and focus controls retained."
+  "notes": "V14.4: adds an ASCEND Tasks home-screen widget showing the next open task, progress and remaining count. Today and Lock In widgets remain available; vault data stays private."
 }
