@@ -1,9 +1,9 @@
 {
-  "versionCode": 146,
-  "versionName": "14.6-northern-glow",
+  "versionCode": 147,
+  "versionName": "14.7-northern-glow",
   "apk": "ASCEND.apk",
   "bytes": 259262,
-  "sha256": "f61b702f7fa2838211f76ad5ce6d418e2de29052a634b9dc15c369e2436b54b8",
+  "sha256": "a8c91432577e048b03f5e966546d17215d4eeb125202c1223317cbf755a54c1f",
   "date": "2026-12-18",
-  "notes": "V14.6: update notifications, opening guide paused, and optional rank decay after 14 inactive days. Rank decay is capped at half earned XP and can be turned off in Settings."
+  "notes": "V14.7: added a home-screen prayer card showing the next prayer, scheduled time, and live countdown."
 }
