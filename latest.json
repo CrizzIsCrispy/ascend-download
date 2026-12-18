@@ -1,9 +1,9 @@
 {
-  "versionCode": 144,
-  "versionName": "14.4-northern-glow",
+  "versionCode": 145,
+  "versionName": "14.5-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 255110,
-  "sha256": "eaae27b9a86e83a8ffb7eea7b32ba0bbeb4ce2aa7bc666b7b71551e3bc019eaa",
+  "bytes": 259262,
+  "sha256": "5b491a3d34fbaca3873c70730a71e9bf834be9edb5be2442ebb0ee5eb9ada5cb",
   "date": "2026-12-18",
-  "notes": "V14.4: adds an ASCEND Tasks home-screen widget showing the next open task, progress and remaining count. Today and Lock In widgets remain available; vault data stays private."
+  "notes": "V14.5: interactive Tasks widget lists up to four open tasks. Tap + to create a task or \u2713 to complete one; ASCEND opens briefly to safely update the real task data. Vault data remains private."
 }
