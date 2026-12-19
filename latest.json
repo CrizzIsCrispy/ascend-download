@@ -1,9 +1,9 @@
 {
-  "versionCode": 148,
-  "versionName": "14.8-northern-glow",
+  "versionCode": 10000,
+  "versionName": "1.0.0",
   "apk": "ASCEND.apk",
-  "bytes": 263358,
-  "sha256": "ef16d62e6a16c0e6626c20b11a372a44e13643d730d653068273014b832d1fca",
-  "date": "2026-12-19",
-  "notes": "V14.8: a redesigned home screen with all five prayer times and a live next-prayer countdown."
+  "bytes": 1491710,
+  "sha256": "d13e8b03b00a3fea67f4fe86038254a1653b5e7cb40ddf7380f93d32673ee9a5",
+  "date": "2026-12-20",
+  "notes": "ASCEND V1.0.0: a new app icon, daily motivation with 100 messages and animated controls, prayer streaks, refreshed Home spacing, and updated appearance options."
 }
