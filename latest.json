@@ -1,9 +1,9 @@
 {
-  "versionCode": 147,
-  "versionName": "14.7-northern-glow",
+  "versionCode": 148,
+  "versionName": "14.8-northern-glow",
   "apk": "ASCEND.apk",
-  "bytes": 259262,
-  "sha256": "a8c91432577e048b03f5e966546d17215d4eeb125202c1223317cbf755a54c1f",
-  "date": "2026-12-18",
-  "notes": "V14.7: added a home-screen prayer card showing the next prayer, scheduled time, and live countdown."
+  "bytes": 263358,
+  "sha256": "ef16d62e6a16c0e6626c20b11a372a44e13643d730d653068273014b832d1fca",
+  "date": "2026-12-19",
+  "notes": "V14.8: a redesigned home screen with all five prayer times and a live next-prayer countdown."
 }
