@@ -1,9 +1,9 @@
 {
-  "versionCode": 10000,
-  "versionName": "1.0.0",
+  "versionCode": 10200,
+  "versionName": "1.2.0",
   "apk": "ASCEND.apk",
-  "bytes": 1491710,
-  "sha256": "d13e8b03b00a3fea67f4fe86038254a1653b5e7cb40ddf7380f93d32673ee9a5",
-  "date": "2026-12-20",
-  "notes": "ASCEND V1.0.0: a new app icon, daily motivation with 100 messages and animated controls, prayer streaks, refreshed Home spacing, and updated appearance options."
+  "bytes": 1508094,
+  "sha256": "3ba9c1a85e44e96150c703d8e075be1b3272345be3bbe9804dc8c169933a2287",
+  "date": "2026-12-21",
+  "notes": "ASCEND V1.2.0: new full-day habit planner with draggable routines, lockable daily anchors, copy-to-day scheduling, daily mission sync and XP rewards, plus a cleaner Home, refined Night Sky and smooth liquid-glass navigation."
 }
