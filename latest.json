@@ -1,9 +1,9 @@
 {
-  "versionCode": 10201,
-  "versionName": "1.2.1",
+  "versionCode": 10300,
+  "versionName": "1.3.0",
   "apk": "ASCEND.apk",
-  "bytes": 1512190,
-  "sha256": "d966e6b5926bf9a09b42622506f51d6f2617c386378116a37d5ce5cb4295f9f1",
+  "bytes": 1757950,
+  "sha256": "880968a993033b9177e7bffbc360ec8fd9aff3fcf575defe693645a23a0ba3ad",
   "date": "2026-12-22",
-  "notes": "ASCEND V1.2.1: Habit timeline automatically opens at the current half-hour, with a Now shortcut. Improved Android update checking, backup download sources, and clearer update status messages."
+  "notes": "ASCEND V1.3.0 — Evolution: actual habit completion times with correction, individual skill levels and improvement percentages, 18 advancements, 200 motivation messages, Personal Attributes first in Growth, and isolated full-app developer testing. Includes timeline, performance and Android navigation fixes."
 }
